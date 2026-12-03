@@ -1,12 +1,12 @@
 <div align="center">
 
-# McCrackify
+# Obsidian Music
 
-**Music, your way.** A browser-based music player from McCrack.
+**Music, your way.** A browser-based music player from Obsidian.
 
 Search for music, play YouTube videos in the built-in player, queue search results, skip between tracks, save liked songs, and make playlists — no APK required.
 
-[Open McCrackify](https://patrickmango49.github.io/McCrackify/)
+[Open Obsidian Music](https://patrickmango49.github.io/McCrackify/)
 
 </div>
 
@@ -21,7 +21,7 @@ Search for music, play YouTube videos in the built-in player, queue search resul
 
 ## Important playback notes
 
-McCrackify does not host music files. Full-length playback uses YouTube's official embedded player and follows YouTube's availability, region, account, and embedding restrictions. Some videos may not permit embedding, and public search backends may be unavailable or rate-limited. If search fails, use the link to open the query on YouTube Music. No browser-only implementation can guarantee that every song is playable.
+Obsidian Music does not host music files. Full-length playback uses YouTube's official embedded player and follows YouTube's availability, region, account, and embedding restrictions. Some videos may not permit embedding, and public search backends may be unavailable or rate-limited. If search fails, use the link to open the query on YouTube Music. No browser-only implementation can guarantee that every song is playable.
 
 ## Publishing
 
@@ -29,10 +29,10 @@ This project is published with GitHub Pages. The browser app lives in `web/`. Th
 
 ## Branding, copyright, and licenses
 
-**McCrackify branding and original web-edition changes: Copyright © 2026 McCrack.**
+**Obsidian Music branding and original web-edition changes: Copyright © 2026 Obsidian.**
 
-This branding notice applies to the McCrackify name, visual identity, and original McCrack-specific web-edition changes. It does **not** transfer ownership of third-party code, assets, music, videos, or trademarks to McCrack.
+This branding notice applies to the Obsidian Music name, visual identity, and original Obsidian-specific web-edition changes. It does **not** transfer ownership of third-party code, assets, music, videos, or trademarks to Obsidian.
 
 This repository includes inherited upstream Musify project code. Its existing license and upstream copyright notices remain in effect; see the repository's `LICENSE` file and the notices retained in the source. Contributions and redistribution must comply with those terms, including any applicable GNU GPL v3 requirements. YouTube, Apple, and other third-party services retain their own names, trademarks, terms, and content rights.
 
-McCrackify does not host or claim ownership of the music it links to. Users must respect the terms of the services and the rights of content owners.
+Obsidian Music does not host or claim ownership of the music it links to. Users must respect the terms of the services and the rights of content owners.

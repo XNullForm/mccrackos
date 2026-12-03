@@ -46,7 +46,7 @@ export function CameraSurface() {
     setError("");
     stopCamera();
     if (!navigator.mediaDevices?.getUserMedia) {
-      setError("Camera access is unavailable in this browser. Open McCrackOS over HTTPS and allow camera permissions.");
+      setError("Camera access is unavailable in this browser. Open Obsidian OS over HTTPS and allow camera permissions.");
       return;
     }
     try {
@@ -90,7 +90,7 @@ export function CameraSurface() {
   const saveCapture = (blob: Blob, kind: Capture["kind"]) => {
     const url = URL.createObjectURL(blob);
     const extension = kind === "photo" ? "jpg" : (blob.type.includes("mp4") ? "mp4" : "webm");
-    const name = `McCrack-${kind}-${new Date().toISOString().replace(/[:.]/g, "-")}.${extension}`;
+    const name = `Obsidian-${kind}-${new Date().toISOString().replace(/[:.]/g, "-")}.${extension}`;
     setCaptures((items) => [{ id: crypto.randomUUID?.() ?? String(Date.now()), url, kind, name, createdAt: Date.now() }, ...items]);
     void saveGalleryBlob(blob, kind, name).catch(() => setError("Capture saved in Camera, but could not be added to Gallery storage."));
     setGalleryOpen(true);

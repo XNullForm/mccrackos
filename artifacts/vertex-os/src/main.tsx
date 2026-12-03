@@ -5,6 +5,7 @@ import { BrowserSurface } from '@/components/browser-app';
 import { ErrorBoundary } from '@/components/error-boundary';
 
 import './index.css';
+import './obsidian.css';
 
 // Register the PWA and Scramjet service worker on hosted origins. Local one-file exports intentionally
 // skip service workers because browsers do not allow them from file:// URLs.
@@ -12,7 +13,7 @@ if (typeof window !== 'undefined' && 'serviceWorker' in navigator && location.pr
   window.addEventListener('load', () => {
     const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
     navigator.serviceWorker.register(base + 'sw.js', { scope: base }).catch((error) => {
-      console.warn('McCrackOS PWA service worker registration failed:', error);
+      console.warn('Obsidian OS PWA service worker registration failed:', error);
     });
   }, { once: true });
 }

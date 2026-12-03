@@ -1,4 +1,4 @@
-/* McCrack Chat — 1:1 voice and video calling.
+/* Obsidian Chat — 1:1 voice and video calling.
    Signalling is stored in Supabase; WebRTC carries live media peer-to-peer.
    Configure TURN_SERVERS below if you want relay support on restrictive networks. */
 (function(){
@@ -23,7 +23,7 @@ function setText(id,value){const el=$(id);if(el)el.textContent=value}
 function initials(name){return String(name||"?").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase()||"?"}
 function currentUser(){return call.user||api.state.user||null}
 function setCallButtons(){const active=!!(currentUser()&&$("dmHeaderName")&&$("dmHeaderName").textContent.trim()!=="Choose a friend");["startVoiceCall","startVideoCall"].forEach(id=>{const b=$(id);if(b)b.disabled=!active||!!call.session})}
-function showIncoming(row,profile){call.incoming=row;call.lastIncomingId=row.id;const name=profile?.display_name||profile?.username||"Incoming call";const subtitle=(row.mode==="video"?"Video call":"Voice call")+" · "+(profile?.username?"@"+profile.username:"McCrack Chat");setText("incomingCallTitle",name);setText("incomingCallSubtitle",subtitle);$("incomingCallOverlay").classList.add("open");let dnd=false;try{dnd=window.parent!==window&&window.parent.localStorage.getItem("vertex-do-not-disturb")==="1"}catch(e){}if(!dnd&&"Notification"in window&&Notification.permission==="granted"&&document.hidden){try{new Notification(name,{body:subtitle,icon:"favicon.png"})}catch(e){}}try{if(window.parent&&window.parent!==window)window.parent.postMessage({type:"mccrack-call-state",call:{id:row.id,mode:row.mode||"video",name,subtitle}},"*")}catch(e){}}
+function showIncoming(row,profile){call.incoming=row;call.lastIncomingId=row.id;const name=profile?.display_name||profile?.username||"Incoming call";const subtitle=(row.mode==="video"?"Video call":"Voice call")+" · "+(profile?.username?"@"+profile.username:"Obsidian Chat");setText("incomingCallTitle",name);setText("incomingCallSubtitle",subtitle);$("incomingCallOverlay").classList.add("open");let dnd=false;try{dnd=window.parent!==window&&window.parent.localStorage.getItem("vertex-do-not-disturb")==="1"}catch(e){}if(!dnd&&"Notification"in window&&Notification.permission==="granted"&&document.hidden){try{new Notification(name,{body:subtitle,icon:"favicon.png"})}catch(e){}}try{if(window.parent&&window.parent!==window)window.parent.postMessage({type:"mccrack-call-state",call:{id:row.id,mode:row.mode||"video",name,subtitle}},"*")}catch(e){}}
 function hideIncoming(){$("incomingCallOverlay").classList.remove("open");try{if(window.parent&&window.parent!==window)window.parent.postMessage({type:"mccrack-call-state",call:null},"*")}catch(e){}}
 function recordCallHistory(row,outcome,person){
  const who=person?.display_name||person?.username||"Someone";

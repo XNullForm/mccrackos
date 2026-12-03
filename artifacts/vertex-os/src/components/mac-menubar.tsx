@@ -153,10 +153,10 @@ export function MacMenuBar(props: MacMenuBarProps) {
   const nope = (what: string) => () => onHint(what, `${what} is not available in the web build yet.`);
 
   const apple: MenuItem[] = [
-    { kind: "item", label: `About ${appName === "Finder" ? "McCrackOS" : appName}`, icon: Info, onSelect: onAbout },
+    { kind: "item", label: `About ${appName === "Finder" ? "Obsidian OS" : appName}`, icon: Info, onSelect: onAbout },
     { kind: "sep" },
     { kind: "item", label: "System Settings…", icon: Settings2, onSelect: onSettings },
-    { kind: "item", label: "McCrack Store…", icon: Sparkles, onSelect: () => onOpenApp("hub") },
+    { kind: "item", label: "Obsidian Store…", icon: Sparkles, onSelect: () => onOpenApp("hub") },
     { kind: "item", label: "Launchpad", icon: Monitor, onSelect: onLaunchpad },
     { kind: "sep" },
     { kind: "item", label: "Lock Screen", icon: LockKeyhole, onSelect: onLock },
@@ -206,7 +206,7 @@ export function MacMenuBar(props: MacMenuBarProps) {
     : [{ kind: "item" as const, label: "No open windows", onSelect: onLaunchpad }];
 
   const help: MenuItem[] = [
-    { kind: "item", label: "McCrackOS Help", icon: Info, onSelect: onLaunchpad },
+    { kind: "item", label: "Obsidian OS Help", icon: Info, onSelect: onLaunchpad },
   ];
 
   const menus: { id: string; label: string; items: MenuItem[]; bold?: boolean }[] = [
@@ -267,7 +267,7 @@ export function MacMenuBar(props: MacMenuBarProps) {
           <div key={`panel-${menu.id}`} className={`mac-menu mac-menu--${menu.id}`} role="menu" style={panelX === null ? undefined : { left: panelX }}>
             <div className="mac-menu-head">
               {menu.id === "apple" ? <AppleGlyph size={17} /> : <span className="mac-menu-head-dot" aria-hidden="true" />}
-              <strong>{menu.id === "apple" ? "McCrackOS" : menu.label}</strong>
+              <strong>{menu.id === "apple" ? "Obsidian OS" : menu.label}</strong>
               {menu.id === "apple" ? <span className="mac-menu-head-user">{accountName}</span> : null}
             </div>
             {menu.items.map((item, index) => item.kind === "sep"

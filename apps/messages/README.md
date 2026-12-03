@@ -1,4 +1,4 @@
-# ☾ McCrack Chat
+# ☾ Obsidian Chat
 
 A high-performance, real-time chat application built with a sleek monochrome aesthetic. This app leverages **Supabase** for database management and real-time message broadcasting, hosted on **GitHub Pages**.
 

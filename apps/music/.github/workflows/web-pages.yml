@@ -1,4 +1,4 @@
-name: Deploy McCrackify Web
+name: Deploy Obsidian Music Web
 on:
   push:
     branches: [master]

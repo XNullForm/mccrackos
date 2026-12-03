@@ -1,4 +1,4 @@
-# McCrack Chat — Supabase account setup
+# Obsidian Chat — Supabase account setup
 
 The website includes account sign-up/sign-in, password reset, profile syncing, a Friends interface, private direct messages, presence, notifications, richer profiles, and private attachments. You must run the SQL setup before cloud profiles and friend requests will work.
 
@@ -10,7 +10,7 @@ The website includes account sign-up/sign-in, password reset, profile syncing, a
 4. Copy the **entire file**, paste it into the SQL Editor, and click **Run**.
 5. Confirm the **Table Editor** contains `profiles`, `user_preferences`, `friend_requests`, `private_conversations`, and `dm_messages`.
 6. Confirm **Storage → Buckets** contains `mcchat-user-media` and the private `mcchat-private-files` bucket.
-7. Under **Authentication → URL Configuration**, set **Site URL** to the actual deployed McCrack Chat URL. Add that exact URL as an allowed redirect URL too.
+7. Under **Authentication → URL Configuration**, set **Site URL** to the actual deployed Obsidian Chat URL. Add that exact URL as an allowed redirect URL too.
 8. Under **Authentication → Providers → Email**, leave Email enabled. Email confirmation is currently disabled in your existing configuration, so new accounts may sign in immediately. Consider enabling confirmation before sharing the app widely.
 
 ## Test it

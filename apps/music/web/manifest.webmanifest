@@ -1,7 +1,7 @@
 {
   "id": "./index.html",
-  "name": "McCrackify",
-  "short_name": "McCrackify",
+  "name": "Obsidian Music",
+  "short_name": "Obsidian Music",
   "description": "A browser-based music player with playlists, saved tracks, and a customizable player.",
   "start_url": "./index.html",
   "scope": "./",

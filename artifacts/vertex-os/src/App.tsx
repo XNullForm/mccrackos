@@ -57,7 +57,7 @@ function embeddedAppDocument(path: string, remoteBase: string): string | undefin
     const binary = atob(uri.slice(uri.indexOf(",") + 1));
     const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
     let html = new TextDecoder().decode(bytes);
-    // McCrackify's standalone mobile redirect assumes a normal page URL. In
+    // Obsidian Music's standalone mobile redirect assumes a normal page URL. In
     // the bundled iframe the parent OS already provides the responsive shell.
     if (path === "apps/music/web/index.html") {
       html = html.replace(
@@ -74,7 +74,7 @@ function embeddedAppDocument(path: string, remoteBase: string): string | undefin
     return undefined;
   }
 }
-const MCC_LOGO_URL = "https://raw.githubusercontent.com/Patrickmango49/McCrack/refs/heads/main/assets/icons/favicon.png";
+const MCC_LOGO_URL = `${import.meta.env.BASE_URL}obsidian-logo.svg`;
 const BROWSER_APP_ICON = asset("images/browser-icon.svg");
 const MCC_CRACKIFY_ICON = "https://cdn.simpleicons.org/spotify/1DB954";
 const MESSAGES_APP_ICON = "https://upload.wikimedia.org/wikipedia/commons/8/85/Messages_2025_logo.jpg";
@@ -92,7 +92,7 @@ type ColorMode = "dark" | "light";
 type SystemStyle = "vertex" | "macos";
 type TabHideImage = { id: string; name: string; src: string };
 type SystemSettings = { optimized: boolean; idleLock: boolean; confirm: boolean; cloak: string; cloakName: string; cloakIcon: string; panicKey: string; panicUrl: string; adblock: boolean; adblockUrl: string; deviceName: string; colorMode: ColorMode; systemStyle: SystemStyle; fontStyle: string; tabHide: boolean; tabHideImage: string; tabHideImages: TabHideImage[] };
-const defaultSettings: SystemSettings = { optimized: false, idleLock: false, confirm: false, cloak: "none", cloakName: "McCrackOS", cloakIcon: "", panicKey: "`", panicUrl: "", adblock: false, adblockUrl: "", deviceName: "McCrack-PC", colorMode: "dark", systemStyle: "vertex", fontStyle: "quicksand", tabHide: false, tabHideImage: "iready", tabHideImages: [{ id: "black", name: "Black screen", src: "black" }, { id: "white", name: "White screen", src: "white" }, { id: "iready", name: "I-Ready", src: asset("images/tabhide-iready.png") }, { id: "classroom", name: "Home - Google Classroom", src: asset("images/tabhide-classroom.png") }] };
+const defaultSettings: SystemSettings = { optimized: false, idleLock: false, confirm: false, cloak: "none", cloakName: "Obsidian OS", cloakIcon: "", panicKey: "`", panicUrl: "", adblock: false, adblockUrl: "", deviceName: "Obsidian-PC", colorMode: "dark", systemStyle: "vertex", fontStyle: "quicksand", tabHide: false, tabHideImage: "iready", tabHideImages: [{ id: "black", name: "Black screen", src: "black" }, { id: "white", name: "White screen", src: "white" }, { id: "iready", name: "I-Ready", src: asset("images/tabhide-iready.png") }, { id: "classroom", name: "Home - Google Classroom", src: asset("images/tabhide-classroom.png") }] };
 const AVATAR_MAX_GIF = 2 * 1024 * 1024;
 const AVATAR_MAX_PIX = 512;
 const PASSWORD_KEY = "vertex-password";
@@ -256,7 +256,7 @@ const pvSrc = (nativeV?: string, lowV?: string) => (!nativeV ? undefined : lowV 
 
 
 const CLOAKS: Record<string, { title: string; icon: string }> = {
-  none: { title: "McCrackOS", icon: MCC_LOGO_URL },
+  none: { title: "Obsidian OS", icon: MCC_LOGO_URL },
   google: {
     title: "Google",
     icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAA5FBMVEVHcEz9SlD/TkL/RUH/RUD/RkP4gyr/SUX/Rj//SE3/Yjb/UDn/Szz9TFb/Yi7/WTT8TVn/cyf/Zi7/iRz/fSL/lRb/SEjeuwX/qQ7/nhP/tgv9TFX6yQj/wwn/zAffugr8zgb+zwnzzQb4ywkvhv82qo79zgQek+ApjurzzAPlywIvhv0qifjRyQEth/y5yAKnxwAoivaMxQUak94fj+hzxAtawxdawhgLpa4OncYVltc8wCobvFIMuWgHqp0KorWaxQEnvz4bvUwPumUNumQMumgIr4wIqaIRvFoNu2MKtnRJwh6BPIl6AAAATHRSTlMAWZDK7P8Orf//Gv///+b/5P7////4dor///8qmP/9K0j/tu7/DeYwRP//HWr/rv///v/b///+HMT///+XTvD/5f//yGzw///////mXfQ9oAAAAWBJREFUeAF0z1UCgCAQRdEZ7O7u/W9STPr93oMCcENi2Y5jWwRBM9fz7zl0QeCFcidRHLMeJAkRj6dZdom/0+Uu62FRlpcQQILsfFVfIrqE/wPWoWleEXstYutdgO9dP9wi++/VCt0dx0dwL5u4DvNyiaFywbB1WS6ymfp+rJSMM5g2H7fYjOCsi5wOIAiCKNhRnG1bazv/fG7erFW/VcNezFEsKWVVZk2bOVi0BVuawE9GbcGOJrxoD3DEZD5ZtAcLdsX9vvWSW/ZM5g+H7JnHhFMcsI+CPpwXVOGSBsT8+Xy9VX5qfQerC77yDP94rEvB8/VCscO4z1f49+db8D9BFJEQ6N64/0hyqhVV03hxIo7+eMNLhmnZimLLjut6msCKZ3qhR+wN0/f9IAjD0PV4kV3rW/QoXF5sC4+KcEAShMkWzBeQ+QaFLX5rKrOWzcQjsHbUgCJbThA4lmwXVv8BPaBVEHC66TMAAAAASUVORK5CYII=",
@@ -265,10 +265,10 @@ const CLOAKS: Record<string, { title: string; icon: string }> = {
 };
 
 const wallpapers: Wallpaper[] = [
-  { id: "vertex-studio", name: "McCrack", meta: "McCrackOS", image: asset("images/vertex-studios-thumb.svg") },
+  { id: "vertex-studio", name: "Obsidian", meta: "Obsidian OS", image: asset("images/vertex-studios-thumb.svg") },
   { id: "macos-default", name: "macOS 27", meta: "macOS", image: asset("images/macos-27-home.jpg") },
   { id: "macos-lock", name: "macOS 27 Night", meta: "macOS · Night", image: asset("images/macos-27-lock.jpg") },
-  { id: "snake-skeleton", name: "Snake Skeleton", meta: "Animated · McCrack", video: asset("videos/default.mp4"), videoLow: asset("videos/low/default.mp4") },
+  { id: "snake-skeleton", name: "Snake Skeleton", meta: "Animated · Obsidian", video: asset("videos/default.mp4"), videoLow: asset("videos/low/default.mp4") },
   { id: "we-black-silk-waves", name: "Black Silk Waves", meta: "Animated · Abstract", video: "https://motionbgs.com/media/10046/black-silk-waves.1920x1080.mp4" },
 ];
 
@@ -285,7 +285,7 @@ type WallEngineEntry = {
   videoLow?: string;
 };
 
-const WE_AUTHOR = { name: "McCrack", verified: true };
+const WE_AUTHOR = { name: "Obsidian", verified: true };
 
 const resolvedSize = (e: WallEngineEntry): string =>
   e.image ? "8.4 MB" : e.resolution.startsWith("3840") ? "58 MB" : "28 MB";
@@ -416,13 +416,13 @@ type AppDef = { id: AppId; title: string; subtitle: string; icon: LucideIcon; ic
 
 const baseApps: AppDef[] = [
   { id: "browser", title: "Browser", subtitle: t("appSub.browser"), icon: Compass, iconImg: BROWSER_APP_ICON, pinned: true },
-  { id: "messages", title: "McCrack Chat", subtitle: "Private messaging", icon: MessageCircle, iconImg: MESSAGES_APP_ICON, pinned: true },
-  { id: "vertube", title: "McCrackTube", subtitle: "Video platform", icon: PlaySquare, iconImg: YOUTUBE_APP_ICON, pinned: true },
+  { id: "messages", title: "Obsidian Chat", subtitle: "Private messaging", icon: MessageCircle, iconImg: MESSAGES_APP_ICON, pinned: true },
+  { id: "vertube", title: "Obsidian Tube", subtitle: "Video platform", icon: PlaySquare, iconImg: YOUTUBE_APP_ICON, pinned: true },
   { id: "settings", title: "Config", subtitle: t("appSub.settings"), icon: Settings2, iconImg: asset("images/config-icon.png"), pinned: true },
   { id: "wallpaper-engine", title: "Wallpaper Engine", subtitle: "Live wallpapers & workshop", icon: Image },
-  { id: "appmaker", title: "McCrack", subtitle: "build & publish your own", icon: Code2, iconImg: asset("images/v-studios-logo.svg"), squircle: true },
+  { id: "appmaker", title: "Obsidian", subtitle: "build & publish your own", icon: Code2, iconImg: asset("images/v-studios-logo.svg"), squircle: true },
   { id: "webapps", title: "Proxy Apps", subtitle: "create standalone proxied apps", icon: Globe, iconImg: asset("images/links.svg") },
-  { id: "spicetify", title: "McCrackify", subtitle: "Music player", icon: Music2, iconImg: MCC_CRACKIFY_ICON, pinned: true },
+  { id: "spicetify", title: "Obsidian Music", subtitle: "Music player", icon: Music2, iconImg: MCC_CRACKIFY_ICON, pinned: true },
   { id: "roblox", title: "Roblox", subtitle: t("appSub.roblox"), icon: Gamepad2, iconImg: asset("images/roblox.ico") },
   { id: "games", title: "PS5", subtitle: t("appSub.games"), icon: Gamepad2, iconImg: asset("images/ps5-emu.png"), squircle: true },
   { id: "minecraft", title: "Minecraft Launcher", subtitle: t("appSub.minecraft"), icon: Gamepad2, iconImg: MC_ICON, squircle: true },
@@ -982,7 +982,7 @@ const MARKETPLACE_ITEMS: MarketItem[] = [
 ];
 
 function BrandMark() {
-  return <span className="brand-mark"><img className="brand-mark-logo" src={MCC_LOGO_URL} alt="" /><span>McCrack</span></span>;
+  return <span className="brand-mark"><img className="brand-mark-logo" src={MCC_LOGO_URL} alt="" /><span>Obsidian</span></span>;
 }
 
 function AvatarGlyph({ value, name, size = 34 }: { value?: string; name: string; size?: number }) {
@@ -1037,7 +1037,7 @@ function App() {
   const [setupWallpaper, setSetupWallpaper] = useState<WallpaperId>(SEASON_WALLPAPER);
   const [setupColorMode, setSetupColorMode] = useState<ColorMode>("dark");
   const [setupSystemStyle, setSetupSystemStyle] = useState<SystemStyle>("vertex");
-  const [setupDeviceName, setSetupDeviceName] = useState("McCrack-PC");
+  const [setupDeviceName, setSetupDeviceName] = useState("Obsidian-PC");
   const [profileErr, setProfileErr] = useState("");
   const [profileAskPass, setProfileAskPass] = useState(false);
   const [profileLocalMode, setProfileLocalMode] = useState(false);
@@ -1436,7 +1436,7 @@ onSessionClose: (peerCode) => {
           setWindows((items) => items.map((w) => (w.id === id ? { ...w, minimized: true } : w)));
           setActiveWindow((a) => (a === id ? null : a));
         } else if (ctrl.cmd === "run") {
-          addToast("Terminal removed", "Remote terminal commands are no longer available in McCrackOS.");
+          addToast("Terminal removed", "Remote terminal commands are no longer available in Obsidian OS.");
         } else if (ctrl.cmd === "click") {
           const x = ctrl.x ?? 0;
           const y = ctrl.y ?? 0;
@@ -1633,7 +1633,7 @@ onSessionClose: (peerCode) => {
     const standaloneBundle = Boolean((globalThis as { __VERTEX_ASSETS__?: Record<string, string> }).__VERTEX_ASSETS__);
     const worker = standaloneBundle ? base + "mccrack-pwa-sw.js" : base + "sw.js";
     navigator.serviceWorker.register(worker, { scope: base }).catch((error) => {
-      console.warn("McCrackOS offline/PWA setup:", error);
+      console.warn("Obsidian OS offline/PWA setup:", error);
     });
   }, []);
 
@@ -1680,7 +1680,7 @@ onSessionClose: (peerCode) => {
       await sendMcCrackQuickReply(notification.conversationId, content);
       addToast("Reply sent", "Your private message was sent.");
     } catch (error) {
-      addToast("Could not send reply", error instanceof Error ? error.message : "Check your McCrack Chat connection.");
+      addToast("Could not send reply", error instanceof Error ? error.message : "Check your Obsidian Chat connection.");
     }
   }
 
@@ -1689,11 +1689,11 @@ onSessionClose: (peerCode) => {
   useEffect(() => {
     const onMessagesBridge = (event: MessageEvent) => {
       const sourceFrame = Array.from(document.querySelectorAll<HTMLIFrameElement>("iframe")).find((frame) => frame.contentWindow === event.source);
-      const trustedChild = sourceFrame?.title === "McCrack Chat" || sourceFrame?.title === "McCrackify";
+      const trustedChild = sourceFrame?.title === "Obsidian Chat" || sourceFrame?.title === "Obsidian Music";
       if (event.origin !== window.location.origin && !trustedChild) return;
       const data = event.data;
       if (data?.type === "mccrack-os-notification") {
-        const title = String(data.title || "McCrack Chat").slice(0, 90);
+        const title = String(data.title || "Obsidian Chat").slice(0, 90);
         const copy = String(data.copy || "").slice(0, 180);
         addToast(title, copy, undefined, { conversationId: typeof data.conversationId === "string" ? data.conversationId : undefined, senderId: typeof data.senderId === "string" ? data.senderId : undefined });
         if (localStorage.getItem("vertex-do-not-disturb") !== "1") toastPopup(title, copy);
@@ -1706,8 +1706,8 @@ onSessionClose: (peerCode) => {
       } else if (data?.type === "mccrack-call-state") {
         const next = data.call;
         if (!next || typeof next.id !== "string") setIncomingCall(null);
-        else setIncomingCall({ id: next.id, mode: next.mode === "voice" ? "voice" : "video", name: String(next.name || "Incoming call").slice(0, 80), subtitle: String(next.subtitle || "McCrack Chat").slice(0, 100) });
-      } else if (data?.type === "mccrack-music-state" && sourceFrame?.title === "McCrackify") {
+        else setIncomingCall({ id: next.id, mode: next.mode === "voice" ? "voice" : "video", name: String(next.name || "Incoming call").slice(0, 80), subtitle: String(next.subtitle || "Obsidian Chat").slice(0, 100) });
+      } else if (data?.type === "mccrack-music-state" && sourceFrame?.title === "Obsidian Music") {
         const song = data.song;
         if (!song || typeof song !== "object") {
           if (getMediaSession()?.source === "music") setMediaSession(null);
@@ -1753,7 +1753,7 @@ onSessionClose: (peerCode) => {
       setActiveWindow("messages");
     }
     const sendCallAction = () => {
-      document.querySelectorAll<HTMLIFrameElement>('iframe[title="McCrack Chat"]').forEach((frame) => {
+      document.querySelectorAll<HTMLIFrameElement>('iframe[title="Obsidian Chat"]').forEach((frame) => {
         try { frame.contentWindow?.postMessage({ type: "mccrack-call-action", action }, "*"); } catch { /* ignore */ }
       });
     };
@@ -1801,7 +1801,7 @@ onSessionClose: (peerCode) => {
     return () => window.clearTimeout(timer);
   }, [activeAccount?.authUserId, settings, wallpaper, lockWallpaper, dockOrder, placedCells]);
 
-  // Keep the OS profile in step with the same Supabase session used by McCrack Chat.
+  // Keep the OS profile in step with the same Supabase session used by Obsidian Chat.
   useEffect(() => {
     let alive = true;
     const syncCloudAccount = async () => {
@@ -1823,7 +1823,7 @@ onSessionClose: (peerCode) => {
         setActiveAccount(account);
         window.dispatchEvent(new CustomEvent("vertex-cloud-account-changed", { detail: cloud }));
       } catch (error) {
-        console.warn("McCrack account sync:", error);
+        console.warn("Obsidian account sync:", error);
       }
     };
     const onStorage = (event: StorageEvent) => {
@@ -1858,9 +1858,9 @@ onSessionClose: (peerCode) => {
       const shown = Number(sessionStorage.getItem("vertex-lf-promos") || "0");
       if (shown >= 3) return;
       const draft: { title: string; copy: string }[] = [
-        { title: "Link Finder — McCrackOS", copy: "School site blocked? Find a link that isn't caught yet, for free." },
+        { title: "Link Finder — Obsidian OS", copy: "School site blocked? Find a link that isn't caught yet, for free." },
         { title: "New: Link Finder", copy: "Map of what your filter blocks + fresh, unblocked portal links." },
-        { title: "McCrackOS · Beta Program", copy: "Unblocked games + BETA build — grab a link, no install." },
+        { title: "Obsidian OS · Beta Program", copy: "Unblocked games + BETA build — grab a link, no install." },
       ];
       const slots = [8000, 70000, 140000];
       const timers = slots.map((delay, i) => window.setTimeout(() => {
@@ -1913,7 +1913,7 @@ onSessionClose: (peerCode) => {
           signInAs(account);
           return;
         }
-      } catch (error) { console.warn("Could not restore McCrack account:", error); }
+      } catch (error) { console.warn("Could not restore Obsidian account:", error); }
       if (cancelled) return;
       const guestAccounts = accounts.filter((item) => !item.authUserId);
       if (guestAccounts.length !== accounts.length) persistAccounts(guestAccounts);
@@ -1971,8 +1971,8 @@ onSessionClose: (peerCode) => {
 
     let account: VertexAccount = { id: `a${Date.now().toString(36)}`, name, createdAt: Date.now(), pass: selectedPass, avatar: profileAvatar || "" };
     if (!profileLocalMode) {
-      if (!profileEmail.trim()) { setProfileErr("Enter your email address to create a McCrack account."); return; }
-      if (!profileUsername.trim()) { setProfileErr("Choose a unique McCrack username for your account."); return; }
+      if (!profileEmail.trim()) { setProfileErr("Enter your email address to create a Obsidian account."); return; }
+      if (!profileUsername.trim()) { setProfileErr("Choose a unique Obsidian username for your account."); return; }
       if (profileCloudPass.length < 8 || profileCloudPass !== profileCloudPass2) { setProfileErr(profileCloudPass.length < 8 ? "Use a password with at least 8 characters." : "Your account passwords do not match."); return; }
       setCloudAccountBusy(true);
       try {
@@ -1986,7 +1986,7 @@ onSessionClose: (peerCode) => {
         account = { id: cloud.id, authUserId: cloud.id, name: cloud.name, email: cloud.email, username: cloud.username, avatar: cloud.avatar, banner: cloud.banner, bio: cloud.bio, createdAt: Date.now(), pass: "" };
         setProfileCloudPass(""); setProfileCloudPass2("");
       } catch (error) {
-        setProfileErr(error instanceof Error ? error.message : "Could not create your McCrack account.");
+        setProfileErr(error instanceof Error ? error.message : "Could not create your Obsidian account.");
         setCloudAccountBusy(false);
         return;
       }
@@ -2008,7 +2008,7 @@ onSessionClose: (peerCode) => {
       ...settings,
       colorMode: skipCustomization ? "dark" as ColorMode : setupColorMode,
       systemStyle: skipCustomization ? "vertex" as SystemStyle : setupSystemStyle,
-      deviceName: skipCustomization ? "McCrack-PC" : (setupDeviceName.trim() || "McCrack-PC"),
+      deviceName: skipCustomization ? "Obsidian-PC" : (setupDeviceName.trim() || "Obsidian-PC"),
     };
     setSettings(nextSettings);
     storage.write("vertex-settings", nextSettings);
@@ -2031,7 +2031,7 @@ onSessionClose: (peerCode) => {
       setProfileEmail(""); setProfileUsername(""); setProfileCloudPass(""); setProfileCloudPass2("");
       if (!guests.length) { setSetupStep("choice"); setPendingSetupAccount(null); }
       setPhase(guests.length ? "lock" : "profile");
-      addToast("Signed out", "Your McCrack account has been signed out of this device.");
+      addToast("Signed out", "Your Obsidian account has been signed out of this device.");
     } catch (error) { addToast("Sign out failed", error instanceof Error ? error.message : "Could not sign out."); }
   }
 
@@ -2080,11 +2080,11 @@ onSessionClose: (peerCode) => {
         const account: VertexAccount = { id: cloud.id, authUserId: cloud.id, name: cloud.name, email: cloud.email, username: cloud.username, avatar: cloud.avatar, banner: cloud.banner, bio: cloud.bio, createdAt: Date.now(), pass: "" };
         persistAccounts([...accounts.filter((item) => item.authUserId !== cloud.id), account]);
         setLoginErr(""); setPinInput(""); setPinError(false); signInAs(account);
-      } catch (error) { setLoginErr(error instanceof Error ? error.message : "Could not sign in to McCrack."); }
+      } catch (error) { setLoginErr(error instanceof Error ? error.message : "Could not sign in to Obsidian."); }
       return;
     }
     const match = accounts.find((a) => a.name.toLowerCase() === name.toLowerCase());
-    if (!match) { setLoginErr(`No device profile named "${name}". Use your McCrack email to sign in across devices.`); return; }
+    if (!match) { setLoginErr(`No device profile named "${name}". Use your Obsidian email to sign in across devices.`); return; }
     if (match.pass && match.pass !== loginPass) { setLoginErr("Wrong password — try again."); return; }
     setLoginErr(""); setPinInput(""); setPinError(false); signInAs(match);
   }
@@ -2447,19 +2447,19 @@ onSessionClose: (peerCode) => {
               : null}
       </div>
 
-      <section className={`start-screen ${phase === "start" ? "active" : ""}`} aria-label="Welcome to McCrackOS">
+      <section className={`start-screen ${phase === "start" ? "active" : ""}`} aria-label="Welcome to Obsidian OS">
         <div className="start-screen-glow" />
         <div className="start-screen-card">
           <div className="start-screen-mark"><BrandMark /></div>
           <div className="start-screen-kicker">YOUR SPACE. YOUR WAY.</div>
-          <h1>Welcome to <span>McCrack</span></h1>
+          <h1>Welcome to <span>Obsidian</span></h1>
           <p>Your apps, games, entertainment, and workspace — all in one place.</p>
-          <button type="button" className="start-screen-enter" onClick={() => { setSelectedAccount(null); setPinInput(""); setPinError(false); setLoginName(""); setLoginPass(""); setLoginErr(""); setPhase(accounts.length ? "picker" : "profile"); }}>Enter McCrack <ArrowRight size={18} /></button>
-          <div className="start-screen-foot">McCrackOS · v{VERTEX_VERSION}</div>
+          <button type="button" className="start-screen-enter" onClick={() => { setSelectedAccount(null); setPinInput(""); setPinError(false); setLoginName(""); setLoginPass(""); setLoginErr(""); setPhase(accounts.length ? "picker" : "profile"); }}>Enter Obsidian <ArrowRight size={18} /></button>
+          <div className="start-screen-foot">Obsidian OS · v{VERTEX_VERSION}</div>
         </div>
       </section>
 
-      <section className={`profile-screen ${phase === "profile" ? "active" : ""}`} aria-label="Create McCrackOS profile">
+      <section className={`profile-screen ${phase === "profile" ? "active" : ""}`} aria-label="Create Obsidian OS profile">
         {activeLockWallpaper.image
           ? <img className="signin-bg" src={activeLockWallpaper.image} alt="" />
           : phase === "profile"
@@ -2468,18 +2468,18 @@ onSessionClose: (peerCode) => {
         <div className="signin-card profile-card">
           <div className="profile-setup-heading">
             <div className="lock-avatar"><BrandMark /></div>
-            <div className="profile-kicker">McCrackOS · v{VERTEX_VERSION}</div>
-            <h2 className="profile-title">{setupStep === "choice" ? "Your McCrack account" : setupStep === "account" ? "Create your McCrack account" : "Customize your desktop"}</h2>
-            <p className="profile-sub">{setupStep === "choice" ? "Do you already have an account, or are you creating one for the first time?" : setupStep === "account" ? "Create your official Universal McCrack account to use across supported devices and apps." : "Choose your wallpaper and desktop appearance. You can change these later in Settings."}</p>
+            <div className="profile-kicker">Obsidian OS · v{VERTEX_VERSION}</div>
+            <h2 className="profile-title">{setupStep === "choice" ? "Your Obsidian account" : setupStep === "account" ? "Create your Obsidian account" : "Customize your desktop"}</h2>
+            <p className="profile-sub">{setupStep === "choice" ? "Do you already have an account, or are you creating one for the first time?" : setupStep === "account" ? "Create your official Universal Obsidian account to use across supported devices and apps." : "Choose your wallpaper and desktop appearance. You can change these later in Settings."}</p>
           </div>
 
           <div className={`profile-setup-grid profile-wizard-step-${setupStep}`}>
             {setupStep === "choice" ? (
               <section className="profile-setup-panel profile-identity-panel profile-account-choice">
                 <div className="profile-setup-section-title">Choose how to continue</div>
-                <p>This is your official Universal McCrack account—not just a profile saved on this device. Use the same account on other devices or after signing out to restore supported profile details, customizations, and progress.</p>
+                <p>This is your official Universal Obsidian account—not just a profile saved on this device. Use the same account on other devices or after signing out to restore supported profile details, customizations, and progress.</p>
                 <button type="button" className="profile-create" onClick={() => { setLoginErr(""); setLoginName(""); setLoginPass(""); setPhase("picker"); }}>I already have an account · Log in</button>
-                <button type="button" className="profile-create profile-choice-create" onClick={() => { setProfileLocalMode(false); setProfileAskPass(false); setProfileErr(""); setSetupStep("account"); }}>Create New McCrack Account</button>
+                <button type="button" className="profile-create profile-choice-create" onClick={() => { setProfileLocalMode(false); setProfileAskPass(false); setProfileErr(""); setSetupStep("account"); }}>Create New Obsidian Account</button>
                 <p className="profile-optional-note">Some individual apps may keep data locally if they do not support cloud sync.</p>
               </section>
             ) : setupStep === "account" ? (
@@ -2508,7 +2508,7 @@ onSessionClose: (peerCode) => {
                   {profileLocalMode ? (
                     <div className="profile-local-account">
                       <div className="profile-setup-section-title">Local device profile</div>
-                      <p>This profile stays on this device. It will not sync your identity, messages, or settings to other McCrack apps.</p>
+                      <p>This profile stays on this device. It will not sync your identity, messages, or settings to other Obsidian apps.</p>
                       <button type="button" className={`profile-pass-btn ${profileAskPass ? "on" : ""}`} onClick={() => setProfileAskPass((v) => !v)}>
                         <LockKeyhole size={13} /> {profileAskPass ? "Device password enabled" : "Add a device password (optional)"}
                       </button>
@@ -2527,26 +2527,26 @@ onSessionClose: (peerCode) => {
                     </div>
                   ) : (
                     <div className="profile-cloud-account">
-                      <div className="profile-setup-section-title">Universal McCrack account <em>· recommended</em></div>
-                      <p>This is your official Universal McCrack account, not a local-only device profile. Sign in with it on other devices or after signing out to restore supported profile details, customizations, and progress.</p>
+                      <div className="profile-setup-section-title">Universal Obsidian account <em>· recommended</em></div>
+                      <p>This is your official Universal Obsidian account, not a local-only device profile. Sign in with it on other devices or after signing out to restore supported profile details, customizations, and progress.</p>
                       <label><span>Email address</span><input required type="email" value={profileEmail} onChange={(event) => { setProfileEmail(event.target.value); setProfileErr(""); }} placeholder="you@example.com" autoComplete="email" /></label>
-                      <label><span>McCrack username</span><input required value={profileUsername} onChange={(event) => { setProfileUsername(event.target.value.replace(/[^a-zA-Z0-9_-]/g, "")); setProfileErr(""); }} maxLength={24} placeholder="yourusername" autoComplete="username" /></label>
+                      <label><span>Obsidian username</span><input required value={profileUsername} onChange={(event) => { setProfileUsername(event.target.value.replace(/[^a-zA-Z0-9_-]/g, "")); setProfileErr(""); }} maxLength={24} placeholder="yourusername" autoComplete="username" /></label>
                       <label><span>Password · 8 characters minimum</span><input required minLength={8} type="password" value={profileCloudPass} onChange={(event) => { setProfileCloudPass(event.target.value); setProfileErr(""); }} placeholder="Create a password" autoComplete="new-password" /></label>
                       <label><span>Confirm password</span><input required minLength={8} type="password" value={profileCloudPass2} onChange={(event) => { setProfileCloudPass2(event.target.value); setProfileErr(""); }} placeholder="Re-enter your password" autoComplete="new-password" /></label>
                       <div className="profile-cloud-login">
-                        <span>Already have a McCrack account?</span>
+                        <span>Already have a Obsidian account?</span>
                         <button type="button" className="signin-back profile-login-cta" onClick={() => { setProfileErr(""); setLoginErr(""); setLoginName(""); setLoginPass(""); setProfileLocalMode(false); setSetupStep("choice"); setPendingSetupAccount(null); setPhase("picker"); }}>I already have an account · Log in</button>
                       </div>
                     </div>
                   )}
                   {profileErr ? <span className="lock-error">{profileErr}</span> : null}
-                  <button type="submit" className="profile-create" disabled={cloudAccountBusy}>{cloudAccountBusy ? (profileLocalMode ? "Creating local profile…" : "Creating McCrack account…") : profileLocalMode ? "Continue with local profile" : "Create McCrack account"}</button>
+                  <button type="submit" className="profile-create" disabled={cloudAccountBusy}>{cloudAccountBusy ? (profileLocalMode ? "Creating local profile…" : "Creating Obsidian account…") : profileLocalMode ? "Continue with local profile" : "Create Obsidian account"}</button>
                 </form>
                 <div className="profile-local-option">
                   {profileLocalMode ? (
                     <>
-                      <span>Want your profile to sync across McCrack apps?</span>
-                      <button type="button" onClick={() => { setProfileLocalMode(false); setProfileAskPass(false); setProfileErr(""); }}>Create a McCrack account</button>
+                      <span>Want your profile to sync across Obsidian apps?</span>
+                      <button type="button" onClick={() => { setProfileLocalMode(false); setProfileAskPass(false); setProfileErr(""); }}>Create a Obsidian account</button>
                     </>
                   ) : (
                     <>
@@ -2559,7 +2559,7 @@ onSessionClose: (peerCode) => {
             ) : (
               <section className="profile-setup-panel profile-customize-panel">
                 <div className="profile-setup-section-title">Personalize your desktop</div>
-                <label className="setup-device-name"><span>Device name</span><input value={setupDeviceName} onChange={(event) => setSetupDeviceName(event.target.value)} placeholder="McCrack-PC" autoComplete="off" /></label>
+                <label className="setup-device-name"><span>Device name</span><input value={setupDeviceName} onChange={(event) => setSetupDeviceName(event.target.value)} placeholder="Obsidian-PC" autoComplete="off" /></label>
                 <div className="setup-wallpaper-picker">
                   <strong>Wallpaper</strong>
                   <div className="setup-wallpaper-grid">
@@ -2581,7 +2581,7 @@ onSessionClose: (peerCode) => {
                 <div className="profile-choice-group">
                   <strong>Desktop style</strong>
                   <div className="profile-choice-row">
-                    <button type="button" className={`profile-choice ${setupSystemStyle === "vertex" ? "selected" : ""}`} onClick={() => setSetupSystemStyle("vertex")}><Monitor size={15} /> McCrack</button>
+                    <button type="button" className={`profile-choice ${setupSystemStyle === "vertex" ? "selected" : ""}`} onClick={() => setSetupSystemStyle("vertex")}><Monitor size={15} /> Obsidian</button>
                     <button type="button" className={`profile-choice ${setupSystemStyle === "macos" ? "selected" : ""}`} onClick={() => setSetupSystemStyle("macos")}><MonitorCog size={15} /> macOS-style</button>
                   </div>
                 </div>
@@ -2619,9 +2619,9 @@ onSessionClose: (peerCode) => {
               <span className="checker-name">Add profile</span>
             </button>
           </div>
-          <div className="account-divider">Sign in with your McCrack email, or use a local device profile</div>
+          <div className="account-divider">Sign in with your Obsidian email, or use a local device profile</div>
           <form className="account-login" onSubmit={(event) => { event.preventDefault(); loginWithCredentials(); }}>
-            <input value={loginName} onChange={(event) => { setLoginName(event.target.value); setLoginErr(""); }} placeholder="McCrack email or device account name" autoComplete="username" data-testid="input-login-name" />
+            <input value={loginName} onChange={(event) => { setLoginName(event.target.value); setLoginErr(""); }} placeholder="Obsidian email or device account name" autoComplete="username" data-testid="input-login-name" />
             <div className="account-login-row">
               <input type="password" value={loginPass} onChange={(event) => { setLoginPass(event.target.value); setLoginErr(""); }} placeholder="Password" data-testid="input-login-pass" />
               <button type="submit" aria-label="Log in"><ArrowRight size={15} /></button>
@@ -2633,7 +2633,7 @@ onSessionClose: (peerCode) => {
         </div>
       </section>
 
-      <section className={`lock-screen ${phase === "lock" ? "active" : ""}`} onClick={openSignIn} aria-label="McCrackOS lock screen">
+      <section className={`lock-screen ${phase === "lock" ? "active" : ""}`} onClick={openSignIn} aria-label="Obsidian OS lock screen">
          {activeLockWallpaper.id === "vertex-studio"
           ? <VertexStudioWallpaper className="lock-wallpaper-scene" />
           : activeLockWallpaper.image
@@ -2649,7 +2649,7 @@ onSessionClose: (peerCode) => {
          <div className="lock-help">{t("lock.help")}</div>
       </section>
 
-      <section className={`signin-screen ${phase === "signin" ? "active" : ""}`} aria-label="McCrackOS sign in" onClick={(event) => { if (event.target === event.currentTarget) setPhase("lock"); }}>
+      <section className={`signin-screen ${phase === "signin" ? "active" : ""}`} aria-label="Obsidian OS sign in" onClick={(event) => { if (event.target === event.currentTarget) setPhase("lock"); }}>
         {activeLockWallpaper.image
           ? <img className="signin-bg" src={activeLockWallpaper.image} alt="" />
           : phase === "signin"
@@ -2658,7 +2658,7 @@ onSessionClose: (peerCode) => {
         <div className="signin-card">
            <div className="lock-avatar lock-avatar-account">{selectedAccount ? <AvatarGlyph value={selectedAccount.avatar} name={selectedAccount.name} size={92} /> : <BrandMark />}</div>
            <div className="lock-user">{selectedAccount?.name ?? t("set.passwordLabel")}</div>
-           <div className="lock-version">McCrackOS · v{VERTEX_VERSION}</div>
+           <div className="lock-version">Obsidian OS · v{VERTEX_VERSION}</div>
           <form className="lock-pass-row" onSubmit={(event) => { event.preventDefault(); unlock(); }}>
             <input type="password" autoFocus value={pinInput} onChange={(event) => { setPinInput(event.target.value); setPinError(false); }} placeholder={t("lock.pass")} aria-label={t("lock.pass")} data-testid="input-vertex-password" />
             <button type="submit">{t("lock.signIn")}</button>
@@ -2675,7 +2675,7 @@ onSessionClose: (peerCode) => {
           now={now}
           lang={chosenLang}
           appName={activeWindow ? getApp(activeWindow, appOverrides).title : "Finder"}
-          accountName={activeAccount?.name ?? "McCrackOS"}
+          accountName={activeAccount?.name ?? "Obsidian OS"}
           windows={windows.filter((w) => !w.minimized).map((w) => ({ id: w.id, title: getApp(w.id, appOverrides).title }))}
           activeWindowId={activeWindow}
           unseen={unseenNotifications}
@@ -2684,7 +2684,7 @@ onSessionClose: (peerCode) => {
           onFocusApp={(id) => setActiveWindow(id as AppId)}
           onMinimizeApp={(id) => minimizeWindow(id as AppId)}
           onCloseApp={(id) => closeWindow(id as AppId)}
-          onAbout={() => addToast("McCrackOS", "Your browser desktop environment.")}
+          onAbout={() => addToast("Obsidian OS", "Your browser desktop environment.")}
           onSettings={() => { setStartOpen(false); setDrawerOpen(false); toggleApp("settings"); }}
           onLaunchpad={() => { setStartOpen((v) => !v); setDrawerOpen(false); }}
           onNotifications={() => markNotificationsRead()}
@@ -2827,7 +2827,7 @@ onSessionClose: (peerCode) => {
           aria-label="System taskbar"
           onContextMenu={openDockMenu}
         >
-          <button className="dock-button" data-dock-label="Start" onClick={(event) => { event.stopPropagation(); setStartOpen((open) => !open); setDrawerOpen(false); }} aria-label="Open start menu" data-testid="button-start-menu"><img className="dock-start-icon" src={asset("images/windows11.png")} alt="" /></button>
+          <button className="dock-button" data-dock-label="Start" onClick={(event) => { event.stopPropagation(); setStartOpen((open) => !open); setDrawerOpen(false); }} aria-label="Open start menu" data-testid="button-start-menu"><img className="dock-start-icon" src={MCC_LOGO_URL} alt="" /></button>
           <span className="dock-separator" />
           <button className="dock-button" data-dock-label="All apps" onClick={(event) => { event.stopPropagation(); setDrawerOpen((open) => !open); setStartOpen(false); }} aria-label="Open app drawer" data-testid="button-app-drawer"><Grid2X2 size={20} /></button>
           <span className="dock-separator" />
@@ -2852,7 +2852,7 @@ onSessionClose: (peerCode) => {
         <SystemTray now={now} lang={chosenLang} notifications={notifications} unseen={unseenNotifications} onOpenClock={markNotificationsRead} onDismiss={dismissNotification} onClear={clearNotifications} onActivate={openNotificationTarget} onQuickReply={handleQuickReply} onOpenSettings={() => toggleApp("settings")} />
 
         {incomingCall && (
-          <div className="os-incoming-call" role="alertdialog" aria-live="assertive" aria-label="Incoming McCrack Chat call" onClick={(event) => event.stopPropagation()}>
+          <div className="os-incoming-call" role="alertdialog" aria-live="assertive" aria-label="Incoming Obsidian Chat call" onClick={(event) => event.stopPropagation()}>
             <div className="os-incoming-call-mark">☎</div>
             <div className="os-incoming-call-copy"><strong>{incomingCall.name} is calling</strong><span>{incomingCall.subtitle}</span></div>
             <button className="os-call-decline" onClick={() => respondToIncomingCall("decline")}>Decline</button>
@@ -2871,7 +2871,7 @@ onSessionClose: (peerCode) => {
                 onRun={() => {
                   setGvInbox((prev) => prev.filter((x) => x.token !== item.token));
                   void ghostExecute(item);
-                  setAppOverrides((prev) => ({ ...prev, ghostview: { ...(prev.ghostview ?? {}), name: "McCrack Network", showName: prev.ghostview?.showName ?? false } }));
+                  setAppOverrides((prev) => ({ ...prev, ghostview: { ...(prev.ghostview ?? {}), name: "Obsidian Network", showName: prev.ghostview?.showName ?? false } }));
                   window.setTimeout(() => {
                     setWindows((prev) => prev.some((x) => x.id === "ghostview") ? prev : [...prev, { id: "ghostview", minimized: false, maximized: false, rect: defaultWindowRect(prev.length), prevRect: null }]);
                     setActiveWindow("ghostview");
@@ -3176,7 +3176,7 @@ function WindowLayer({ onSignOut, windows, activeWindow, onFocus, onClose, onMin
         </>}
       </header>
       <div className="window-body">
-        <PreviewBoundary fallback={<div className="app-error-state" role="alert"><div className="app-error-icon"><X size={18} /></div><h3>This app hit a problem</h3><p>The rest of McCrackOS is still running. Close and reopen this app to try again.</p><button type="button" onClick={() => onClose(win.id)}>Close app</button></div>}>
+        <PreviewBoundary fallback={<div className="app-error-state" role="alert"><div className="app-error-icon"><X size={18} /></div><h3>This app hit a problem</h3><p>The rest of Obsidian OS is still running. Close and reopen this app to try again.</p><button type="button" onClick={() => onClose(win.id)}>Close app</button></div>}>
           {renderWindowBody(win.id, settings, updateSetting, faqOpen, setFaqOpen, lang, onLanguagePick, onPanic, () => onClose(win.id), () => onMinimize(win.id), onTrackChange, translucent, onTranslucent, onApplyWallpaper, appliedWallpaper, appliedLockWallpaper, onNotify, wppInstalled, onInstallPicker, jarvisInstalled, onJarvisInstall, onFsociety, activeAccount, onAvatarChange, onAccountChange, onSignOut)}
         </PreviewBoundary>
       </div>
@@ -3319,7 +3319,7 @@ class PreviewBoundary extends Component<{ children: ReactNode; fallback: ReactNo
 }
 
 const TERMINAL_PRESET_THEMES: { name: string; swatches: string[]; patch: Partial<TerminalConfig> }[] = [
-  { name: "McCrack Dark", swatches: ["#050b14", "#c9d7ea", "#37c6ed"], patch: { bg: "#050b14", text: "#c9d7ea", accent: "#37c6ed", prompt: "#37c6ed" } },
+  { name: "Obsidian Dark", swatches: ["#050b14", "#c9d7ea", "#37c6ed"], patch: { bg: "#050b14", text: "#c9d7ea", accent: "#37c6ed", prompt: "#37c6ed" } },
   { name: "Amber", swatches: ["#140a02", "#ffbf8a", "#ff9e3d"], patch: { bg: "#140a02", text: "#ffbf8a", accent: "#ff9e3d", prompt: "#ffb454" } },
   { name: "Matrix", swatches: ["#020d05", "#7dffb2", "#22e584"], patch: { bg: "#020d05", text: "#7dffb2", accent: "#22e584", prompt: "#22e584" } },
   { name: "Synthwave", swatches: ["#13062a", "#e8e0ff", "#ff5ec2"], patch: { bg: "#13062a", text: "#e8e0ff", accent: "#ff5ec2", prompt: "#b388ff" } },
@@ -3751,7 +3751,7 @@ const TERM_HELP_ROWS: [string, string][] = [
   ["ansi", "preview ANSI colors & text styles"],
   ["settings", "open the terminal settings panel"],
   ["!sudo install fsociety.tool?full", "fsociety™ — take over the banner"],
-  ["!sudo uninstall fsociety", "remove fsociety™ and restore McCrackOS"],
+  ["!sudo uninstall fsociety", "remove fsociety™ and restore Obsidian OS"],
   ["!sudo curl install NMAP", "unlock the recon toolkit (needs fsociety)"],
   ["nmap <host>", "port scan a target (needs NMAP)"],
   ["!sudo curl py. geo_tracker.py target <IP>", "target recon — geo, ASN, ISP, proxy check"],
@@ -3888,7 +3888,7 @@ function TerminalSurface({ installed, onInstalled, onFsociety, jarvisInstalled, 
         msLogA(`  \u001b[36m${usage.padEnd(34)}\u001b[0m\u001b[2m${description}\u001b[0m`);
       }
       msLogA("\u001b[2m──────────────────────────────────────────────\u001b[0m");
-      msLogA("\u001b[2m  real P2P delivery — friend must have a McCrackOS session with an account code.\u001b[0m");
+      msLogA("\u001b[2m  real P2P delivery — friend must have a Obsidian OS session with an account code.\u001b[0m");
       return;
     }
     if (head === "!clear") { setMsLines([]); return; }
@@ -3947,7 +3947,7 @@ function TerminalSurface({ installed, onInstalled, onFsociety, jarvisInstalled, 
           if (r === "self") {
             msLogErr(<>delivery blocked — that's <b>this session</b>. <span className="term-cmd">{friend}</span> is your own code.</>);
           } else if (r === "peer-unavailable") {
-            msLogErr(<>delivery failed — <b>{friend}</b> isn't on the P2P cloud. They need a McCrackOS session open with an account code — in a <b>separate browser, incognito, or another device</b> (two tabs in one browser share a single code, so only one can answer).</>);
+            msLogErr(<>delivery failed — <b>{friend}</b> isn't on the P2P cloud. They need a Obsidian OS session open with an account code — in a <b>separate browser, incognito, or another device</b> (two tabs in one browser share a single code, so only one can answer).</>);
           } else if (r === "local") {
             msLogErr(<>delivery failed — your GhostView peer isn't registered yet. wait a second, then use <span className="term-cmd">!probe {friend}</span>.</>);
           } else if (r === "network") {
@@ -3977,7 +3977,7 @@ function TerminalSurface({ installed, onInstalled, onFsociety, jarvisInstalled, 
         } else if (res.reason === "network") {
           msLogErr(<>P2P cloud unreachable — check your connection.</>);
         } else {
-          msLogErr(<>no answer — <b>{who}</b> is offline. they need a McCrackOS session open with an account code, in a separate browser/incognito/device.</>);
+          msLogErr(<>no answer — <b>{who}</b> is offline. they need a Obsidian OS session open with an account code, in a separate browser/incognito/device.</>);
         }
       });
       return;
@@ -4007,7 +4007,7 @@ function TerminalSurface({ installed, onInstalled, onFsociety, jarvisInstalled, 
     if (!cmd) { p(<span className="term-in"><span className="term-prompt">{prompt}</span></span>); return; }
     p(<span className="term-in"><span className="term-prompt">{prompt}</span> <span className="term-cmd">{cmd}</span></span>);
     if (cmd === "help") {
-      pa("\u001b[1m\u001b[38;5;45mMcCrackOS Terminal\u001b[0m \u001b[2m— available commands\u001b[0m");
+      pa("\u001b[1m\u001b[38;5;141mObsidian OS Terminal\u001b[0m \u001b[2m— available commands\u001b[0m");
       pa("\u001b[2m──────────────────────────────────────────────\u001b[0m");
       for (const [usage, description] of TERM_HELP_ROWS) {
         pa(`  \u001b[36m${usage.padEnd(32)}\u001b[0m\u001b[2m${description}\u001b[0m`);
@@ -4025,7 +4025,7 @@ function TerminalSurface({ installed, onInstalled, onFsociety, jarvisInstalled, 
     }
     if (cmd === "cat README.md") {
       p(<span className="term-out"># Quick Wallpaper Picker</span>);
-      p(<span className="term-out">Lightweight animated wallpaper picker for McCrackOS.</span>);
+      p(<span className="term-out">Lightweight animated wallpaper picker for Obsidian OS.</span>);
       p(<span className="term-out">Run <span className="term-cmd">./start.sh</span> to install.</span>);
       p("");
       return;
@@ -4096,7 +4096,7 @@ function TerminalSurface({ installed, onInstalled, onFsociety, jarvisInstalled, 
       pa(`\u001b[1m\u001b[38;5;45m${fsociety ? "arch" : "vertex"}\u001b[0m\u001b[2m@\u001b[0m\u001b[1m\u001b[35m${fsociety ? "archlinux" : "vertex-os"}\u001b[0m`);
       pa("\u001b[2m──────────────────────────────\u001b[0m");
       const rows: [string, string][] = [
-        ["OS", fsociety ? "Arch Linux (web)" : "McCrackOS 1.0 (web)"],
+        ["OS", fsociety ? "Arch Linux (web)" : "Obsidian OS 1.0 (web)"],
         ["Host", fsociety ? "fsociety.tools" : "Browser Runtime"],
         ["Shell", fsociety ? "zsh 5.9 (arch)" : "zsh 5.9 (vertex)"],
         ["Terminal", fsociety ? "arch-term" : "vertex-term"],
@@ -4298,7 +4298,7 @@ function TerminalSurface({ installed, onInstalled, onFsociety, jarvisInstalled, 
         { ms: 260, line: <span className="term-out">!sudo uninstall: wiping fsociety.tool?full…</span> },
         { ms: 340, line: <span className="term-dim">  ▸ purge     · ████████████████████░░░░ 100%</span> },
         { ms: 380, line: <span className="term-out">  ▸ remove    · /usr/share/fsociety …</span> },
-        { ms: 320, line: <span className="term-out">  ▸ restore   · shell brand → McCrackOS …</span> },
+        { ms: 320, line: <span className="term-out">  ▸ restore   · shell brand → Obsidian OS …</span> },
         { ms: 360, line: <span className="term-out">  ▸ restore   · startup banner → vertex-shadow …</span> },
       ];
       let elapsed = 0;
@@ -4309,7 +4309,7 @@ function TerminalSurface({ installed, onInstalled, onFsociety, jarvisInstalled, 
       window.setTimeout(() => {
         update({ banner: "vertex-shadow", bannerEnabled: true, fsociety: false, nmap: false, metasploit: false });
         pa("");
-        pa("\u001b[31m✗\u001b[0m \u001b[1mfsociety.tool?full uninstalled\u001b[0m — shell rebranded back to \u001b[1mMcCrackOS\u001b[0m.");
+        pa("\u001b[31m✗\u001b[0m \u001b[1mfsociety.tool?full uninstalled\u001b[0m — shell rebranded back to \u001b[1mObsidian OS\u001b[0m.");
         pa("\u001b[2m    goodnight, friend. say hi with:  !sudo install fsociety.tool?full\u001b[0m");
         p("");
         onFsociety(false);
@@ -4678,7 +4678,7 @@ function TerminalSurface({ installed, onInstalled, onFsociety, jarvisInstalled, 
           {introVisible && (
             <div className="term-intro">
               {config.bannerEnabled && <TerminalBanner art={bannerArt} palette={palette} baseSize={bannerBase} fontKey={config.font} />}
-              <div className="term-line"><span className="term-welcome-title">{fsociety ? "Arch Linux Terminal" : "McCrackOS Terminal"}</span> <span className="term-dim">v1.0</span></div>
+              <div className="term-line"><span className="term-welcome-title">{fsociety ? "Arch Linux Terminal" : "Obsidian OS Terminal"}</span> <span className="term-dim">v1.0</span></div>
               <div className="term-line term-dim">{fsociety ? "zsh 5.9 · fsociety™ toolkit installed" : "zsh 5.9 · offline-first shell"} · {TERMINAL_BANNERS.length} banner styles</div>
               <div className="term-line">Type <span className="term-cmd">help</span> for commands, <span className="term-cmd">settings</span> to customize, <span className="term-cmd">theme</span> for colors.</div>
               <div className="term-line term-blank" />
@@ -6060,18 +6060,18 @@ function renderWindowBody(id: AppId, settings: SystemSettings, updateSetting: (k
   if (id === "wallpaper-engine") return <WallEngineApp appliedHome={appliedWallpaper} appliedLock={appliedLockWallpaper} onApplyWallpaper={onApplyWallpaper ?? (() => {})} notify={onNotify ?? undefined} />;
   if (id === "gallery") return <GallerySurface />;
   if (id === "translucenttb") return <div className="window-surface"><div className="surface-kicker">{t("surf.translucent.kicker")}</div><h2 className="surface-title">{t("surf.translucent.title")}</h2><p className="surface-copy">{t("surf.translucent.body")}</p><div className="settings-list"><SettingToggle label={t("surf.translucent.enable")} help={t("surf.translucent.help")} value={translucent} onChange={(value) => onTranslucent?.(value)} /></div></div>;
-  if (id === "spicetify") return <iframe className="browser-frame" src={appFallbackSrc("apps/music/web/index.html", "https://raw.githack.com/Patrickmango49/McCrackOS/main/apps/music/web/index.html")} srcDoc={embeddedAppDocument("apps/music/web/index.html", "https://raw.githack.com/Patrickmango49/McCrackOS/main/apps/music/web/")} title="McCrackify" allow="autoplay; clipboard-write; fullscreen; encrypted-media; picture-in-picture" allowFullScreen />;
+  if (id === "spicetify") return <iframe className="browser-frame" src={appFallbackSrc("apps/music/web/index.html", "https://raw.githack.com/Patrickmango49/McCrackOS/main/apps/music/web/index.html")} srcDoc={embeddedAppDocument("apps/music/web/index.html", "https://raw.githack.com/Patrickmango49/McCrackOS/main/apps/music/web/")} title="Obsidian Music" allow="autoplay; clipboard-write; fullscreen; encrypted-media; picture-in-picture" allowFullScreen />;
   const adRedir = settings.adblock && settings.adblockUrl.trim() ? settings.adblockUrl : null;
-  if (id === "movies") return <iframe className="browser-frame" src={appFallbackSrc("apps/movies/index.html", "https://raw.githack.com/Patrickmango49/McCrackOS/main/apps/movies/index.html")} srcDoc={embeddedAppDocument("apps/movies/index.html", "https://raw.githack.com/Patrickmango49/McCrackOS/main/apps/movies/")} title="McCrackFlix" allow="autoplay; clipboard-write; fullscreen; encrypted-media; picture-in-picture" allowFullScreen />;
+  if (id === "movies") return <iframe className="browser-frame" src={appFallbackSrc("apps/movies/index.html", "https://raw.githack.com/Patrickmango49/McCrackOS/main/apps/movies/index.html")} srcDoc={embeddedAppDocument("apps/movies/index.html", "https://raw.githack.com/Patrickmango49/McCrackOS/main/apps/movies/")} title="Obsidian Flix" allow="autoplay; clipboard-write; fullscreen; encrypted-media; picture-in-picture" allowFullScreen />;
   if (id === "browser") return adRedir
     ? <iframe className="browser-frame" src={adRedir} title="Browser redirect" allow="autoplay; clipboard-write; fullscreen" />
     : <BrowserSurface lang={lang} />;
   if (id === "calculator") return <div className="window-surface calc-app-surface"><CalculatorSurface /></div>;
   if (id === "camera") return <CameraSurface />;
   if (id === "roblox") return <ProxyUrlFrame url={adRedir ?? "https://73.ip.nowgg.fun/apps/a/19900/b.html"} title="Roblox" />;
-  if (id === "messages") return <iframe className="browser-frame" src={appFallbackSrc("apps/messages/index.html", "https://raw.githack.com/Patrickmango49/McCrackOS/main/apps/messages/index.html")} srcDoc={embeddedAppDocument("apps/messages/index.html", "https://raw.githack.com/Patrickmango49/McCrackOS/main/apps/messages/")} title="McCrack Chat" allow="autoplay; clipboard-write; camera; microphone; fullscreen; display-capture" allowFullScreen />;
+  if (id === "messages") return <iframe className="browser-frame" src={appFallbackSrc("apps/messages/index.html", "https://raw.githack.com/Patrickmango49/McCrackOS/main/apps/messages/index.html")} srcDoc={embeddedAppDocument("apps/messages/index.html", "https://raw.githack.com/Patrickmango49/McCrackOS/main/apps/messages/")} title="Obsidian Chat" allow="autoplay; clipboard-write; camera; microphone; fullscreen; display-capture" allowFullScreen />;
 
-  if (id === "vertube") return <iframe className="browser-frame" src={appFallbackSrc("apps/youtube/public/index.html", "https://raw.githack.com/Patrickmango49/McCrackOS/main/apps/youtube/public/index.html")} srcDoc={embeddedAppDocument("apps/youtube/public/index.html", "https://raw.githack.com/Patrickmango49/McCrackOS/main/apps/youtube/public/")} title="McCrackTube" allow="autoplay; clipboard-write; fullscreen; encrypted-media; picture-in-picture" allowFullScreen />;
+  if (id === "vertube") return <iframe className="browser-frame" src={appFallbackSrc("apps/youtube/public/index.html", "https://raw.githack.com/Patrickmango49/McCrackOS/main/apps/youtube/public/index.html")} srcDoc={embeddedAppDocument("apps/youtube/public/index.html", "https://raw.githack.com/Patrickmango49/McCrackOS/main/apps/youtube/public/")} title="Obsidian Tube" allow="autoplay; clipboard-write; fullscreen; encrypted-media; picture-in-picture" allowFullScreen />;
   if (id === "ghostview") return <div className="window-surface gv-app-surface"><GhostViewSurface wallpaperResolve={wallImg} onStop={() => { onClose?.(); }} /></div>;
   if (id === "games") return <div className="window-surface ps5-app-surface"><Ps5EmulatorSurface surfaces={{ spotify: CinefySurface, verTube: VerTubeSurface }} /></div>;
   if (id === "minecraft") return <MinecraftLauncherSurface />;
@@ -6080,7 +6080,7 @@ function renderWindowBody(id: AppId, settings: SystemSettings, updateSetting: (k
   if (id === "admin") return <AdminSurface />;
   if (id === "appmaker") return <div className="window-surface vs-app-surface"><VStudiosSurface /></div>;
   if (id === "webapps") return <AppMakerSurface />;
-  // Installed V-MARKET listings run inside their own McCrackOS window.
+  // Installed V-MARKET listings run inside their own Obsidian OS window.
   // Handle legacy custom apps
   if (typeof id === "string" && id.startsWith("custom_")) {
     try {
@@ -6094,7 +6094,7 @@ function renderWindowBody(id: AppId, settings: SystemSettings, updateSetting: (k
       }
     } catch {}
   }
-  return <div className="window-surface"><div className="surface-kicker">McCrack</div><h2 className="surface-title">surface</h2></div>;
+  return <div className="window-surface"><div className="surface-kicker">Obsidian</div><h2 className="surface-title">surface</h2></div>;
 }
 
 function useMediaSession(): MediaSession | null {
@@ -6166,8 +6166,8 @@ function NowPlayingCard() {
   const setWidgetHidden = (value: boolean) => { setHidden(value); try { localStorage.setItem("vertex-music-widget-hidden", value ? "1" : "0"); } catch { /* ignore */ } };
   if (hidden) return <button ref={(node) => { cardRef.current = node; }} style={widgetStyle} className="music-widget-reopen" data-native-drag="true" onPointerDown={startDrag} onClick={() => setWidgetHidden(false)}>♫ Now Playing</button>;
   return (
-    <section ref={(node) => { cardRef.current = node; }} style={widgetStyle} className={`music-widget${dragging ? " is-dragging" : ""}`} data-native-drag="true" aria-label="McCrackify now playing">
-      <div className="music-widget-head" onPointerDown={startDrag}><span><i /> McCrackify <small className="music-widget-drag-hint">DRAG TO MOVE</small></span><button onClick={() => setWidgetHidden(true)} aria-label="Hide music widget">×</button></div>
+    <section ref={(node) => { cardRef.current = node; }} style={widgetStyle} className={`music-widget${dragging ? " is-dragging" : ""}`} data-native-drag="true" aria-label="Obsidian Music now playing">
+      <div className="music-widget-head" onPointerDown={startDrag}><span><i /> Obsidian Music <small className="music-widget-drag-hint">DRAG TO MOVE</small></span><button onClick={() => setWidgetHidden(true)} aria-label="Hide music widget">×</button></div>
       <div className="music-widget-track">
         {session.artwork ? <img src={session.artwork} alt="" /> : <div className="music-widget-art">♫</div>}
         <div className="music-widget-meta"><strong title={session.title}>{session.title || "Unknown track"}</strong><span title={session.artist}>{session.artist || "Unknown artist"}</span></div>
@@ -6585,26 +6585,26 @@ const SETTINGS_SEARCH: { tab: SettingsTabId; label: string; hint: string }[] = [
   { tab: "home", label: "Color mode", hint: "Bright (light) or black (dark)" },
   { tab: "personalization", label: "Wallpaper", hint: "Desktop background and lock screen" },
   { tab: "personalization", label: "Wallpaper Engine", hint: "Animated backgrounds, workshop and installed wallpapers" },
-  { tab: "personalization", label: "Reset to default wallpaper", hint: "Restore the McCrack wallpaper" },
+  { tab: "personalization", label: "Reset to default wallpaper", hint: "Restore the Obsidian wallpaper" },
   { tab: "account", label: "Account name", hint: "The name shown on this device" },
   { tab: "account", label: "Email address", hint: "The Gmail you are signed in with" },
   { tab: "account", label: "Profile picture", hint: "Change your avatar" },
   { tab: "account", label: "Password", hint: "Lock screen password" },
   { tab: "system", label: "Performance", hint: "Optimization and idle lock" },
-  { tab: "system", label: "System style", hint: "Switch between McCrackOS and macOS looks" },
-  { tab: "system", label: "Text style", hint: "Change the font used across McCrackOS" },
+  { tab: "system", label: "System style", hint: "Switch between Obsidian OS and macOS looks" },
+  { tab: "system", label: "Text style", hint: "Change the font used across Obsidian OS" },
   { tab: "colors", label: "Color mode", hint: "Bright or black theme" },
   { tab: "language", label: "Language & region", hint: "Idiom and formatting" },
   { tab: "widgets", label: "Widgets", hint: "Rainmeter clock and TranslucentTB taskbar" },
   { tab: "privacy", label: "Cloak", hint: "Disguise the browser tab" },
   { tab: "privacy", label: "Adblock", hint: "Redirect ads to another page" },
-  { tab: "privacy", label: "Panic key", hint: "Instantly hide McCrackOS" },
-  { tab: "about", label: "About McCrackOS", hint: "Version and FAQ" },
+  { tab: "privacy", label: "Panic key", hint: "Instantly hide Obsidian OS" },
+  { tab: "about", label: "About Obsidian OS", hint: "Version and FAQ" },
   { tab: "about", label: "FAQ", hint: "Common questions" },
 ];
 
 const FONT_STYLES: { id: string; label: string; note: string; family: string }[] = [
-  { id: "vertex", label: "McCrack", note: "Orbitron · Space Grotesk", family: '"Orbitron", "Space Grotesk", sans-serif' },
+  { id: "vertex", label: "Obsidian", note: "Inter · Space Grotesk", family: '"Space Grotesk", "Inter", sans-serif' },
   { id: "minecraft", label: "Minecraft", note: "Blocky pixel", family: '"Minecraftia", "Courier New", monospace' },
   { id: "aquatico", label: "Aquatico", note: "Rounded techy", family: '"Aquatico", sans-serif' },
   { id: "anurati", label: "Anurati", note: "Wide caps display", family: '"Anurati", sans-serif' },
@@ -6667,7 +6667,7 @@ function SettingsSurface({ settings, updateSetting, faqOpen, setFaqOpen, lang, o
     if (settings.systemStyle === style) return;
     const prompt = style === "macos"
       ? "Switch to the macOS style? Your desktop will update immediately."
-      : "Switch back to the default McCrackOS style? Your desktop will update immediately.";
+      : "Switch back to the default Obsidian OS style? Your desktop will update immediately.";
     if (typeof window !== "undefined" && !window.confirm(prompt)) return;
     updateSetting("systemStyle", style);
     if (style === "macos") {
@@ -6703,7 +6703,7 @@ function SettingsSurface({ settings, updateSetting, faqOpen, setFaqOpen, lang, o
     if (bannerDraft !== (accountBanner ?? "")) patch.banner = bannerDraft;
     if (!Object.keys(patch).length) { onNotify?.("Nothing to save", "Your account details are already up to date."); return; }
     onAccountChange?.(patch);
-    onNotify?.("Account updated", "Your shared McCrack profile was saved.");
+    onNotify?.("Account updated", "Your shared Obsidian profile was saved.");
   };
   const saveDevice = () => {
     const name = deviceDraft.trim();
@@ -6734,7 +6734,7 @@ function SettingsSurface({ settings, updateSetting, faqOpen, setFaqOpen, lang, o
     setOfflineNote(null);
     try {
       if (location.protocol === "file:") {
-        setOfflineNote("You're already running the downloaded McCrackOS HTML file.");
+        setOfflineNote("You're already running the downloaded Obsidian OS HTML file.");
         return;
       }
       // Vite dev servers fall back to the (almost empty) dev index.html for unknown paths —
@@ -6769,7 +6769,7 @@ function SettingsSurface({ settings, updateSetting, faqOpen, setFaqOpen, lang, o
         // of the same-origin copy, which is not subject to fetch/CORS rules.
         const a = document.createElement("a");
         a.href = new URL(`single/index.html${bust}`, location.origin + bases[0]).href;
-        a.download = "McCrackOS.html";
+        a.download = "ObsidianOS.html";
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -6780,12 +6780,12 @@ function SettingsSurface({ settings, updateSetting, faqOpen, setFaqOpen, lang, o
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "McCrackOS.html";
+      a.download = "ObsidianOS.html";
       document.body.appendChild(a);
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      setOfflineNote("Saved as McCrackOS.html. The OS interface, game catalogue, local game pages and app entry pages are bundled. Internet is still needed for game content, images, streaming, APIs and cloud services.");
+      setOfflineNote("Saved as ObsidianOS.html. The OS interface, game catalogue, local game pages and app entry pages are bundled. Internet is still needed for game content, images, streaming, APIs and cloud services.");
     } catch {
       setOfflineNote("Couldn't download the standalone HTML copy. Check your connection, refresh the hosted page and try again.");
     } finally {
@@ -6807,7 +6807,7 @@ function SettingsSurface({ settings, updateSetting, faqOpen, setFaqOpen, lang, o
           </section>
           <section className="win-settings-card">
             <div className="win-settings-row">
-              <div><strong>Device name</strong><small>The name McCrackOS shows for this device</small></div>
+              <div><strong>Device name</strong><small>The name Obsidian OS shows for this device</small></div>
               <div className="win-settings-inline">
                 <input className="setting-input" value={deviceDraft} onChange={(event) => setDeviceDraft(event.target.value)} aria-label="Device name" />
                 <button className="outline-button" onClick={saveDevice}>Rename</button>
@@ -6876,14 +6876,14 @@ function SettingsSurface({ settings, updateSetting, faqOpen, setFaqOpen, lang, o
               <input className="setting-input" value={nameDraft} onChange={(event) => setNameDraft(event.target.value)} placeholder="Your name" aria-label="Account name" />
             </div>
             <div className="win-settings-row setting-stack">
-              <div><strong>Email address</strong><small>Your McCrack sign-in email</small></div>
-              <input className="setting-input setting-url" type="email" value={emailDraft} readOnly aria-label="McCrack sign-in email" />
+              <div><strong>Email address</strong><small>Your Obsidian sign-in email</small></div>
+              <input className="setting-input setting-url" type="email" value={emailDraft} readOnly aria-label="Obsidian sign-in email" />
             </div>
-            <div className="win-settings-row setting-stack"><div><strong>Username</strong><small>Your public @username across McCrack</small></div><input className="setting-input" value={usernameDraft} onChange={(event) => setUsernameDraft(event.target.value.replace(/[^a-zA-Z0-9_-]/g, ""))} maxLength={24} placeholder="yourusername" aria-label="McCrack username" /></div>
-            <div className="win-settings-row setting-stack"><div><strong>Bio</strong><small>Shown on your McCrack profile</small></div><textarea className="setting-input" value={bioDraft} onChange={(event) => setBioDraft(event.target.value.slice(0, 240))} maxLength={240} rows={3} aria-label="Profile bio" /></div>
-            <div className="win-settings-row setting-stack"><div><strong>Profile banner</strong><small>Shared with McCrack Chat and other account-aware apps</small></div><div className="profile-banner-settings">{bannerDraft ? <img src={bannerDraft} alt="Profile banner preview" /> : <span>No banner selected</span>}<label className="profile-avatar-upload"><Image size={14} /> Upload banner<input type="file" accept="image/*" onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ""; if (file) void avatarFromFile(file).then(setBannerDraft); }} /></label></div></div>
-            <div className="setting-action-row"><button className="outline-button" onClick={saveProfile}>Save changes</button><span>Updates your shared McCrack profile.</span></div>
-            {accountEmail && onSignOut ? <div className="setting-action-row"><button className="outline-button" onClick={onSignOut}>Sign out of McCrack</button><span>Your local guest profiles remain available.</span></div> : null}
+            <div className="win-settings-row setting-stack"><div><strong>Username</strong><small>Your public @username across Obsidian</small></div><input className="setting-input" value={usernameDraft} onChange={(event) => setUsernameDraft(event.target.value.replace(/[^a-zA-Z0-9_-]/g, ""))} maxLength={24} placeholder="yourusername" aria-label="Obsidian username" /></div>
+            <div className="win-settings-row setting-stack"><div><strong>Bio</strong><small>Shown on your Obsidian profile</small></div><textarea className="setting-input" value={bioDraft} onChange={(event) => setBioDraft(event.target.value.slice(0, 240))} maxLength={240} rows={3} aria-label="Profile bio" /></div>
+            <div className="win-settings-row setting-stack"><div><strong>Profile banner</strong><small>Shared with Obsidian Chat and other account-aware apps</small></div><div className="profile-banner-settings">{bannerDraft ? <img src={bannerDraft} alt="Profile banner preview" /> : <span>No banner selected</span>}<label className="profile-avatar-upload"><Image size={14} /> Upload banner<input type="file" accept="image/*" onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ""; if (file) void avatarFromFile(file).then(setBannerDraft); }} /></label></div></div>
+            <div className="setting-action-row"><button className="outline-button" onClick={saveProfile}>Save changes</button><span>Updates your shared Obsidian profile.</span></div>
+            {accountEmail && onSignOut ? <div className="setting-action-row"><button className="outline-button" onClick={onSignOut}>Sign out of Obsidian</button><span>Your local guest profiles remain available.</span></div> : null}
           </section>
           {onAvatarChange && <section className="win-settings-card">
             <div className="setting-group"><Image size={13} /> Profile picture</div>
@@ -6912,9 +6912,9 @@ function SettingsSurface({ settings, updateSetting, faqOpen, setFaqOpen, lang, o
           <p className="win-settings-sub">Device details and performance options.</p>
           <section className="win-settings-card">
             <div className="setting-group"><Monitor size={13} /> System style</div>
-            <p className="win-settings-note">Choose the overall look of McCrackOS. Switching restarts the system and returns you to the sign-in screen.</p>
+            <p className="win-settings-note">Choose the overall look of Obsidian OS. Switching restarts the system and returns you to the sign-in screen.</p>
             <div className="win-settings-choice">
-              <button className={`win-settings-choice-card ${settings.systemStyle !== "macos" ? "active" : ""}`} onClick={() => applySystemStyle("vertex")}><span className="win-settings-choice-swatch vertex" /><strong>McCrackOS</strong><small>Default windows, dock and accent</small></button>
+              <button className={`win-settings-choice-card ${settings.systemStyle !== "macos" ? "active" : ""}`} onClick={() => applySystemStyle("vertex")}><span className="win-settings-choice-swatch vertex" /><strong>Obsidian OS</strong><small>Default windows, dock and accent</small></button>
               <button className={`win-settings-choice-card ${settings.systemStyle === "macos" ? "active" : ""}`} onClick={() => applySystemStyle("macos")}><span className="win-settings-choice-swatch macos" /><strong>macOS 27 · Golden Gate</strong><small>Apple-style menu bar, windows and wallpaper</small></button>
             </div>
           </section>
@@ -6929,7 +6929,7 @@ function SettingsSurface({ settings, updateSetting, faqOpen, setFaqOpen, lang, o
           </section>
           <section className="win-settings-card">
             <div className="setting-group"><Palette size={13} /> Text style</div>
-            <p className="win-settings-note">Change the font McCrackOS uses everywhere. Pick the look you like best.</p>
+            <p className="win-settings-note">Change the font Obsidian OS uses everywhere. Pick the look you like best.</p>
             <div className="win-settings-fontgrid">
               {FONT_STYLES.map((font) => (
                 <button key={font.id} type="button" className={`win-settings-font ${settings.fontStyle === font.id ? "active" : ""}`} onClick={() => updateSetting("fontStyle", font.id)}>
@@ -6949,7 +6949,7 @@ function SettingsSurface({ settings, updateSetting, faqOpen, setFaqOpen, lang, o
       case "colors":
         return <>
           <h2>Color mode</h2>
-          <p className="win-settings-sub">Choose how McCrackOS looks. Black is the classic dark theme, Bright is a light theme.</p>
+          <p className="win-settings-sub">Choose how Obsidian OS looks. Black is the classic dark theme, Bright is a light theme.</p>
           <section className="win-settings-card">
             <div className="win-settings-choice">
               <button className={`win-settings-choice-card ${settings.colorMode === "dark" ? "active" : ""}`} onClick={() => updateSetting("colorMode", "dark")}><span className="win-settings-choice-swatch dark" /><strong>Black</strong><small>Dark surfaces, glowing accents</small></button>
@@ -6960,7 +6960,7 @@ function SettingsSurface({ settings, updateSetting, faqOpen, setFaqOpen, lang, o
       case "language":
         return <>
           <h2>Language &amp; region</h2>
-          <p className="win-settings-sub">Pick the idiom McCrackOS uses across windows.</p>
+          <p className="win-settings-sub">Pick the idiom Obsidian OS uses across windows.</p>
           <section className="win-settings-card">
             <div className="win-settings-row">
               <div><strong>{t("set.appLangLabel")}</strong><small>{t("set.appLangHelp")}</small></div>
@@ -6991,14 +6991,14 @@ function SettingsSurface({ settings, updateSetting, faqOpen, setFaqOpen, lang, o
           <section className="win-settings-card">
             <div className="setting-group"><LockKeyhole size={13} /> {t("set.groupCloak")}</div>
             <div className="setting-row"><div><strong>{t("set.cloakLabel")}</strong><small>{t("set.cloakHelp")}</small></div><select className="setting-select" value={settings.cloak} onChange={(event) => updateSetting("cloak", event.target.value)} aria-label={t("set.cloakLabel")}><option value="none">{t("set.cloakNone")}</option><option value="google">{t("set.cloakGoogle")}</option><option value="classroom">{t("set.cloakClassroom")}</option><option value="custom">{t("set.cloakCustom")}</option></select></div>
-            {settings.cloak === "custom" && <div className="setting-row setting-stack"><div><strong>{t("set.customNameLabel")}</strong><small>{t("set.cloakHelp")}</small></div><input className="setting-input" value={settings.cloakName} placeholder="McCrackOS" onChange={(event) => updateSetting("cloakName", event.target.value)} aria-label={t("set.customNameLabel")} /></div>}
+            {settings.cloak === "custom" && <div className="setting-row setting-stack"><div><strong>{t("set.customNameLabel")}</strong><small>{t("set.cloakHelp")}</small></div><input className="setting-input" value={settings.cloakName} placeholder="Obsidian OS" onChange={(event) => updateSetting("cloakName", event.target.value)} aria-label={t("set.customNameLabel")} /></div>}
             {settings.cloak === "custom" && <div className="setting-row setting-stack"><div><strong>{t("set.customIconLabel")}</strong><small>{t("set.cloakHelp")}</small></div><input className="setting-input setting-url" type="text" value={settings.cloakIcon} placeholder="https://example.com/logo.png" onChange={(event) => updateSetting("cloakIcon", event.target.value)} aria-label={t("set.customIconLabel")} /></div>}
             <div className="setting-action-row"><button className="outline-button" onClick={openBlankTab}>Open in about:blank</button><span>Runs the OS in a new tab — the URL bar shows only <b>about:blank</b>. Close the original tab after.</span></div>
             {blankNotice && <p className="term-error">{blankNotice}</p>}
           </section>
           <section className="win-settings-card">
             <div className="setting-group"><EyeOff size={13} /> Tab Hiding</div>
-            <SettingToggle label="Blur overlay" help="Show a fake image when this tab loses focus, then restore McCrackOS when you come back." value={settings.tabHide} onChange={(value) => updateSetting("tabHide", value)} />
+            <SettingToggle label="Blur overlay" help="Show a fake image when this tab loses focus, then restore Obsidian OS when you come back." value={settings.tabHide} onChange={(value) => updateSetting("tabHide", value)} />
             {settings.tabHide && <>
               <div className="setting-row"><div><strong>Overlay picture</strong><small>What shows while you are away.</small></div><select className="setting-select" value={settings.tabHideImage} onChange={(event) => updateSetting("tabHideImage", event.target.value)} aria-label="Overlay picture">{settings.tabHideImages.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></div>
               <div className="setting-action-row"><label className="outline-button" style={{ cursor: "pointer" }}><ImagePlus size={13} /> Add custom image<input type="file" accept="image/*,.gif" style={{ display: "none" }} onChange={async (event) => { const file = event.target.files?.[0]; event.target.value = ""; if (!file) return; try { const src = await new Promise<string>((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(String(reader.result)); reader.onerror = () => reject(reader.error); reader.readAsDataURL(file); }); const id = `custom-${Date.now()}`; updateSetting({ tabHideImages: [...settings.tabHideImages, { id, name: file.name, src }], tabHideImage: id }); setTabHideNotice("Custom image added."); } catch { setTabHideNotice("Could not read that image."); } }} /></label><span>Use any picture or GIF as your tab-hiding screen.</span></div>
@@ -7019,21 +7019,21 @@ function SettingsSurface({ settings, updateSetting, faqOpen, setFaqOpen, lang, o
             {settings.adblock && <div className="setting-row setting-stack"><div><strong>{t("set.adblockTargetLabel")}</strong><small>{t("set.adblockTargetHelp")}</small></div><input className="setting-input setting-url" type="url" value={settings.adblockUrl} placeholder="https://hideout-now.lovable.app/" onChange={(event) => updateSetting("adblockUrl", event.target.value)} aria-label={t("set.adblockTargetLabel")} /></div>}
           </section>
           <section className="win-settings-card">
-            <div className="setting-group"><Download size={13} /> Install McCrackOS</div>
-            <div className="setting-action-row"><button className="outline-button" onClick={() => { window.dispatchEvent(new Event("mccrack-install-pwa")); onNotify?.("Install McCrackOS", "If your browser supports app installation, confirm its install prompt. On iPhone or iPad, use Share → Add to Home Screen."); }}>Install / Add to Home Screen</button><span>Install McCrackOS as an app for a standalone window and a home-screen icon. On iOS, use Safari's Share menu.</span></div>
+            <div className="setting-group"><Download size={13} /> Install Obsidian OS</div>
+            <div className="setting-action-row"><button className="outline-button" onClick={() => { window.dispatchEvent(new Event("mccrack-install-pwa")); onNotify?.("Install Obsidian OS", "If your browser supports app installation, confirm its install prompt. On iPhone or iPad, use Share → Add to Home Screen."); }}>Install / Add to Home Screen</button><span>Install Obsidian OS as an app for a standalone window and a home-screen icon. On iOS, use Safari's Share menu.</span></div>
           </section>
           <section className="win-settings-card">
             <div className="setting-group"><FileDown size={13} /> Portable HTML copy</div>
-            <div className="setting-action-row"><button className="outline-button" onClick={() => void downloadOfflineHtml()} disabled={offlineBusy}>{offlineBusy ? "Working…" : "Download as HTML file"}</button><span>Saves McCrackOS into one HTML file you can open directly. It uses the internet for online games, images, streaming, APIs and cloud services.</span></div>
+            <div className="setting-action-row"><button className="outline-button" onClick={() => void downloadOfflineHtml()} disabled={offlineBusy}>{offlineBusy ? "Working…" : "Download as HTML file"}</button><span>Saves Obsidian OS into one HTML file you can open directly. It uses the internet for online games, images, streaming, APIs and cloud services.</span></div>
             {offlineNote && <p className="term-error">{offlineNote}</p>}
           </section>
         </>;
       case "about":
         return <>
           <h2>About</h2>
-          <p className="win-settings-sub">McCrackOS {VERTEX_VERSION} · {settings.deviceName}</p>
+          <p className="win-settings-sub">Obsidian OS {VERTEX_VERSION} · {settings.deviceName}</p>
           <section className="win-settings-card">
-            <div className="win-settings-row"><div><strong>Version</strong><small>McCrackOS build</small></div><span className="win-settings-badge">v{VERTEX_VERSION}</span></div>
+            <div className="win-settings-row"><div><strong>Version</strong><small>Obsidian OS build</small></div><span className="win-settings-badge">v{VERTEX_VERSION}</span></div>
             <div className="win-settings-row"><div><strong>Device</strong><small>This machine</small></div><span className="win-settings-badge">{settings.deviceName}</span></div>
             <div className="win-settings-row"><div><strong>Account</strong><small>Signed in</small></div><span className="win-settings-badge">{accountName ?? "—"}</span></div>
           </section>
@@ -7768,7 +7768,7 @@ function CinefySurface({ onClose, onMinimize, onTrackChange }: { onClose: () => 
       ms.metadata = new MediaMetadata({
         title: selected.trackName,
         artist: selected.artistName,
-        album: selected.primaryGenreName || "McCrackify",
+        album: selected.primaryGenreName || "Obsidian Music",
         artwork: selected.artworkUrl100 ? [{ src: selected.artworkUrl100 }] : [],
       });
     } catch { /* noop */ }
@@ -7988,8 +7988,8 @@ function CinefySurface({ onClose, onMinimize, onTrackChange }: { onClose: () => 
   }
 
   return <div className={`cinefy-surface cinefy-app ${hazyActive ? "hazy-app" : ""} ${starryActive ? "starry-night" : ""}`}>
-    {splash && <div className={`cinefy-splash ${splashPhase}`} data-testid="cinefy-splash" aria-label="McCrackify loading" onClick={skipSplash}>
-      <img className="cinefy-splash-logo" src={MCC_CRACKIFY_ICON} alt="McCrackify" />
+    {splash && <div className={`cinefy-splash ${splashPhase}`} data-testid="cinefy-splash" aria-label="Obsidian Music loading" onClick={skipSplash}>
+      <img className="cinefy-splash-logo" src={MCC_CRACKIFY_ICON} alt="Obsidian Music" />
       <div className="cinefy-splash-load">
         <div className="cinefy-splash-bar"><span style={{ width: `${splashProgress}%` }} /></div>
         <div className="cinefy-splash-line" key={splashLine}>{SPLASH_LINES[splashLine % SPLASH_LINES.length]}</div>
@@ -8026,7 +8026,7 @@ function CinefySurface({ onClose, onMinimize, onTrackChange }: { onClose: () => 
 
     <div className="cinefy-body">
       <nav className="cinefy-sidebar">
-        <div className="cinefy-sidebar-brand"><img className="cinefy-logo" src={MCC_CRACKIFY_ICON} alt="" /><span>McCrackify</span></div>
+        <div className="cinefy-sidebar-brand"><img className="cinefy-logo" src={MCC_CRACKIFY_ICON} alt="" /><span>Obsidian Music</span></div>
         <button className={`cinefy-nav ${tab === "home" ? "active" : ""}`} onClick={() => setTab("home")}><LayoutGrid size={18} /> {t("sp.home")}</button>
         <button className={`cinefy-nav ${tab === "search" ? "active" : ""}`} onClick={() => setTab("search")}><Compass size={18} /> {t("sp.search")}</button>
         <button className={`cinefy-nav ${tab === "marketplace" ? "active" : ""}`} onClick={() => setTab("marketplace")} data-testid="button-market-nav"><img className="cinefy-nav-logo" src={asset("images/marketplace-logo.svg")} alt="" /> {t("sp.marketplace")}</button>
@@ -8337,7 +8337,7 @@ function AppMakerSurface() {
   };
   const deleteApp = (id: string) => saveApps(apps.filter((item) => item.id !== id));
   const exportApps = () => {
-    const blob = new Blob([JSON.stringify({ format: "McCrackOS-AppLibrary", version: 1, apps }, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify({ format: "Obsidian OS-AppLibrary", version: 1, apps }, null, 2)], { type: "application/json" });
     const href = URL.createObjectURL(blob); const anchor = document.createElement("a"); anchor.href = href; anchor.download = "mccrack-app-library.json"; anchor.click(); URL.revokeObjectURL(href);
   };
   const importApps = (file?: File) => {
@@ -8351,7 +8351,7 @@ function AppMakerSurface() {
         const clean: CustomProxyApp[] = incoming.filter((item: any) => item && typeof item.id === "string" && typeof item.name === "string" && typeof item.url === "string" && /^https?:\/\//i.test(item.url)).map((item: any): CustomProxyApp => ({ id: item.id.startsWith("custom_") ? item.id : `custom_${Date.now()}_${Math.random().toString(36).slice(2,8)}`, name: item.name, icon: typeof item.icon === "string" ? item.icon : asset("images/links.svg"), url: item.url, type: item.type === "game" ? "game" : "website", pinned: Boolean(item.pinned), folder: typeof item.folder === "string" ? item.folder : "" }));
         const merged = [...apps.filter((old) => !clean.some((item: CustomProxyApp) => item.id === old.id)), ...clean];
         saveApps(merged);
-      } catch { window.alert("That file is not a valid McCrack app-library backup."); }
+      } catch { window.alert("That file is not a valid Obsidian app-library backup."); }
     };
     reader.readAsText(file);
   };

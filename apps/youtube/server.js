@@ -141,5 +141,5 @@ app.get("/shorts", async (req, res) => {
 
 // Start server
 app.listen(PORT, () => {
-  console.log("McCrackTube running on port " + PORT);
+  console.log("Obsidian Tube running on port " + PORT);
 });

@@ -58,7 +58,7 @@ export async function getMcCrackCloudAccount(): Promise<McCrackCloudAccount | nu
     id: user.id,
     email: user.email ?? "",
     username: data?.username ?? String(metadata.username ?? ""),
-    name: data?.display_name ?? String(metadata.display_name ?? metadata.username ?? user.email?.split("@")[0] ?? "McCrack User"),
+    name: data?.display_name ?? String(metadata.display_name ?? metadata.username ?? user.email?.split("@")[0] ?? "Obsidian User"),
     status: data?.status ?? "Available to chat",
     avatar: data?.avatar_url ?? "",
     banner: data?.banner_url ?? "",
@@ -113,7 +113,7 @@ export async function signInMcCrackAccount(email: string, password: string): Pro
   const { error } = await mccrackAuth.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
   if (error) throw error;
   const account = await getMcCrackCloudAccount();
-  if (!account) throw new Error("Signed in, but your McCrack profile could not be loaded.");
+  if (!account) throw new Error("Signed in, but your Obsidian profile could not be loaded.");
   return account;
 }
 
@@ -199,7 +199,7 @@ export async function sendMcCrackQuickReply(conversationId: string, content: str
   const { data: sessionData, error: sessionError } = await mccrackAuth.auth.getSession();
   if (sessionError) throw sessionError;
   const user = sessionData.session?.user;
-  if (!user) throw new Error("Sign in to McCrack Chat before replying.");
+  if (!user) throw new Error("Sign in to Obsidian Chat before replying.");
   const { error } = await mccrackAuth.from("dm_messages").insert({
     conversation_id: conversationId,
     sender_id: user.id,

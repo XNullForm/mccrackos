@@ -40,7 +40,7 @@ export async function saveGalleryBlob(blob: Blob, kind: MediaKind, name?: string
   const ext = kind === "photo" ? (blob.type.includes("png") ? "png" : "jpg") : (blob.type.includes("mp4") ? "mp4" : "webm");
   const record: MediaRecord = {
     id: crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-    name: name || `McCrack-${kind}-${new Date().toISOString().replace(/[:.]/g, "-")}.${ext}`,
+    name: name || `Obsidian-${kind}-${new Date().toISOString().replace(/[:.]/g, "-")}.${ext}`,
     kind, type: blob.type || "application/octet-stream", size: blob.size, createdAt: Date.now(), blob,
   };
   await galleryRequest<IDBValidKey>("readwrite", (store) => store.put(record));
@@ -94,7 +94,7 @@ export function GallerySurface() {
       for (const file of accepted) {
         const record: MediaRecord = {
           id: crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-          name: file.name || `McCrack-${Date.now()}`,
+          name: file.name || `Obsidian-${Date.now()}`,
           kind: file.type.startsWith("video/") ? "video" : "photo",
           type: file.type || "application/octet-stream",
           size: file.size,

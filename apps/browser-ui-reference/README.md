@@ -1,4 +1,4 @@
-# McCrack Browser
+# Obsidian Browser
 
 A lightweight, stylish browser-style web app with:
 
@@ -14,7 +14,7 @@ This project is configured to use:
 
 `https://mccrackbrowser.patrickmango499.workers.dev`
 
-When you visit a URL, McCrack Browser sends the iframe to:
+When you visit a URL, Obsidian Browser sends the iframe to:
 
 `https://mccrackbrowser.patrickmango499.workers.dev/<target-url>`
 

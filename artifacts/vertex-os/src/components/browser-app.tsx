@@ -476,7 +476,7 @@ function ProxyBrowser(_props: { home?: boolean }) {
         ref={uiRef}
         className="browser-ui-shell"
         src={`${BASE}browser-ui/index.html`}
-        title="McCrack Browser"
+        title="Obsidian Browser"
         allow="clipboard-read; clipboard-write"
       />
       {started ? (
@@ -490,7 +490,7 @@ function ProxyBrowser(_props: { home?: boolean }) {
           />
         </div>
       ) : null}
-      {status === "booting" ? <div className="browser-loading">Starting McCrack proxy…</div> : null}
+      {status === "booting" ? <div className="browser-loading">Starting Obsidian proxy…</div> : null}
       {error ? (
         <div className="browser-proxy-error">
           <p>{error}</p>
@@ -520,7 +520,7 @@ function StandaloneFileBrowser() {
     <iframe
       className="browser-file-frame"
       src="https://patrickmango49.github.io/McCrackOS/?mccrack-browser=1"
-      title="McCrack Browser"
+      title="Obsidian Browser"
       allow="autoplay; clipboard-read; clipboard-write; fullscreen; camera; microphone; encrypted-media; picture-in-picture"
       allowFullScreen
     />

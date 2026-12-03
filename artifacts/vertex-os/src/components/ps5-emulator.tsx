@@ -31,12 +31,12 @@ export type Ps5EmbeddedSurfaces = {
 };
 
 const MEDIA_APPS: MediaApp[] = [
-  { id: "browser", name: "Browser", publisher: "McCrackOS", kind: "app", icon: `${import.meta.env.BASE_URL}images/browser-icon.svg`, cover: `${import.meta.env.BASE_URL}images/browser-icon.svg`, description: "Browse the web with the built-in McCrack Browser." },
-  { id: "spotify", name: "McCrackify", publisher: "McCrack", kind: "app", icon: `${import.meta.env.BASE_URL}images/spicetify.ico`, cover: `${import.meta.env.BASE_URL}images/spicetify.ico`, description: "Music, playlists and now playing from McCrackify." },
-  { id: "vertube", name: "McCrackTube", publisher: "McCrack", kind: "app", icon: `${import.meta.env.BASE_URL}images/vertube.svg`, cover: `${import.meta.env.BASE_URL}images/vertube.svg`, description: "Watch videos and Shorts with McCrackTube." },
-  { id: "messages", name: "McCrack Chat", publisher: "McCrack", kind: "app", icon: `${import.meta.env.BASE_URL}images/messages-icon.webp`, cover: `${import.meta.env.BASE_URL}images/messages-icon.webp`, description: "Rooms, friends and private messages." },
-  { id: "gallery", name: "Gallery", publisher: "McCrack", kind: "app", icon: "https://cdn.simpleicons.org/googlephotos/4285F4", cover: "https://cdn.simpleicons.org/googlephotos/4285F4", description: "View, edit and download your photos and videos." },
-  { id: "verai", name: "McCrack AI", publisher: "McCrack", kind: "app", icon: `${import.meta.env.BASE_URL}images/ver-ai.ico`, cover: `${import.meta.env.BASE_URL}images/ver-ai.ico`, description: "Your AI assistant inside the console." },
+  { id: "browser", name: "Browser", publisher: "Obsidian OS", kind: "app", icon: `${import.meta.env.BASE_URL}images/browser-icon.svg`, cover: `${import.meta.env.BASE_URL}images/browser-icon.svg`, description: "Browse the web with the built-in Obsidian Browser." },
+  { id: "spotify", name: "Obsidian Music", publisher: "Obsidian", kind: "app", icon: `${import.meta.env.BASE_URL}images/spicetify.ico`, cover: `${import.meta.env.BASE_URL}images/spicetify.ico`, description: "Music, playlists and now playing from Obsidian Music." },
+  { id: "vertube", name: "Obsidian Tube", publisher: "Obsidian", kind: "app", icon: `${import.meta.env.BASE_URL}images/vertube.svg`, cover: `${import.meta.env.BASE_URL}images/vertube.svg`, description: "Watch videos and Shorts with Obsidian Tube." },
+  { id: "messages", name: "Obsidian Chat", publisher: "Obsidian", kind: "app", icon: `${import.meta.env.BASE_URL}images/messages-icon.webp`, cover: `${import.meta.env.BASE_URL}images/messages-icon.webp`, description: "Rooms, friends and private messages." },
+  { id: "gallery", name: "Gallery", publisher: "Obsidian", kind: "app", icon: "https://cdn.simpleicons.org/googlephotos/4285F4", cover: "https://cdn.simpleicons.org/googlephotos/4285F4", description: "View, edit and download your photos and videos." },
+  { id: "verai", name: "Obsidian AI", publisher: "Obsidian", kind: "app", icon: `${import.meta.env.BASE_URL}images/ver-ai.ico`, cover: `${import.meta.env.BASE_URL}images/ver-ai.ico`, description: "Your AI assistant inside the console." },
 ];
 
 const OWNED_KEY = "vertex-ps5-owned";
@@ -340,7 +340,7 @@ export function Ps5EmulatorSurface({ surfaces }: { surfaces?: Ps5EmbeddedSurface
 
   useEffect(() => subscribeAudio(() => setSound(getAudioSettings())), []);
 
-  // McCrack Station uses the same Supabase identity/profile as McCrackOS and Chat.
+  // Obsidian Station uses the same Supabase identity/profile as Obsidian OS and Chat.
   useEffect(() => {
     let alive = true;
     const applyCloudAccount = (cloud: McCrackCloudAccount | null) => {
@@ -359,7 +359,7 @@ export function Ps5EmulatorSurface({ surfaces }: { surfaces?: Ps5EmbeddedSurface
     };
     const loadCloudAccount = async () => {
       try { applyCloudAccount(await getMcCrackCloudAccount()); }
-      catch (error) { console.warn("McCrack Station account sync:", error); }
+      catch (error) { console.warn("Obsidian Station account sync:", error); }
     };
     const onAccountUpdated = (event: Event) => {
       const detail = (event as CustomEvent<McCrackCloudAccount | null>).detail;
@@ -509,7 +509,7 @@ export function Ps5EmulatorSurface({ surfaces }: { surfaces?: Ps5EmbeddedSurface
         username: next.username,
         avatar: next.avatar ?? "",
       });
-      if (!cloud) throw new Error("Your McCrack account session has expired. Sign in again from McCrackOS.");
+      if (!cloud) throw new Error("Your Obsidian account session has expired. Sign in again from Obsidian OS.");
       const synced = accountFromCloud(cloud);
       saveAccount(synced);
       setAccount(synced);
@@ -765,7 +765,7 @@ export function Ps5EmulatorSurface({ surfaces }: { surfaces?: Ps5EmbeddedSurface
           ) : (
             <section className="game-info">
               <div className="game-brand">
-                <div className="text-logo"><h1>{query ? "Nothing here" : "Welcome to McCrack Station"}</h1></div>
+                <div className="text-logo"><h1>{query ? "Nothing here" : "Welcome to Obsidian Station"}</h1></div>
               </div>
               <p className="tagline">{query ? `No games match “${query}”.` : "Your games. Your station. Open the Game Library to install something new."}</p>
               <div className="primary-actions">
@@ -780,7 +780,7 @@ export function Ps5EmulatorSurface({ surfaces }: { surfaces?: Ps5EmbeddedSurface
             </button>
           )}
           <button type="button" className="control-trigger" aria-label="Open Control Center" onClick={() => { sfx("controlOpen"); setControlOpen(true); }}>
-            <img className="ps-mark" src={`${import.meta.env.BASE_URL}assets/favicon.png`} alt="McCrack" />
+            <img className="ps-mark" src={`${import.meta.env.BASE_URL}assets/favicon.png`} alt="Obsidian" />
             <span>Control Center</span><kbd>Home</kbd>
           </button>
           <NowPlayingCard />
@@ -903,7 +903,7 @@ export function Ps5EmulatorSurface({ surfaces }: { surfaces?: Ps5EmbeddedSurface
             <div className="game-exit-dock">
               <div className="game-dock-zone game-home-zone">
                 <button type="button" className="ps-home-button" onClick={() => { sfx("back"); setMediaApp(null); }} aria-label="Go to console home">
-                  <img className="game-dock-icon ps-home-mark" src={`${import.meta.env.BASE_URL}assets/favicon.png`} alt="McCrack" />
+                  <img className="game-dock-icon ps-home-mark" src={`${import.meta.env.BASE_URL}assets/favicon.png`} alt="Obsidian" />
                   <span style={{ fontSize: 12 }}>Home</span>
                 </button>
               </div>
@@ -1114,7 +1114,7 @@ function ControlCenter({ account, clock, playing, onSettings, onLibrary, onProfi
         <button type="button" className="activity-card" onClick={onProfile}>
           <span className="activity-art"><UserPlus /></span>
           <span className="kicker">PROFILE</span>
-          <h3>{account?.displayName ?? "McCrack Player"}</h3>
+          <h3>{account?.displayName ?? "Obsidian Player"}</h3>
           <p>Manage your account, avatar and console theme.</p>
         </button>
         <button type="button" className="activity-card" onClick={onSettings}>
@@ -1150,10 +1150,10 @@ function WelcomePanel({ account, onClose }: { account: Ps5Account | null; onClos
             <button type="button" className="icon-button close-button" onClick={onClose} aria-label="Close"><X size={24} /></button>
           </div>
           <div className="console-introduction">
-            <img className="intro-mark" src={`${import.meta.env.BASE_URL}assets/favicon.png`} alt="McCrack" />
+            <img className="intro-mark" src={`${import.meta.env.BASE_URL}assets/favicon.png`} alt="Obsidian" />
             <p className="intro-eyebrow">YOUR GAMES. YOUR MEDIA. ONE HOME.</p>
             <h3>Welcome to your console{account ? `, ${account.displayName}` : ""}.</h3>
-            <p className="intro-summary">McCrack Station brings your HTML5 games and media together. Browse the carousel with the arrow keys, open the Game Library to install more, and press Home for the Control Center.</p>
+            <p className="intro-summary">Obsidian Station brings your HTML5 games and media together. Browse the carousel with the arrow keys, open the Game Library to install more, and press Home for the Control Center.</p>
             <div className="intro-features">
               <article><Gamepad2 /><div><h4>Play instantly</h4><p>Every game launches right in the console — no downloads to babysit.</p></div></article>
               <article><Star /><div><h4>Make it yours</h4><p>Favorite games, rearrange Home and pick a theme that fits.</p></div></article>
@@ -1246,7 +1246,7 @@ function VsGamePlayer({ game, sessionSec, sound, onVolume, onMute, onClose }: {
         </div>
         <div className="game-dock-zone game-home-zone">
           <button type="button" className="ps-home-button" onClick={onClose} aria-label="Go to console home">
-            <img className="game-dock-icon ps-home-mark" src={`${import.meta.env.BASE_URL}assets/favicon.png`} alt="McCrack" />
+            <img className="game-dock-icon ps-home-mark" src={`${import.meta.env.BASE_URL}assets/favicon.png`} alt="Obsidian" />
             <span style={{ fontSize: 12 }}>Home</span>
           </button>
         </div>
@@ -1279,7 +1279,7 @@ function PowerMenu({ account, onWake }: { account: Ps5Account | null; onWake: ()
   return (
     <div className="power-screen">
       <div className="power-indicator rest"><Power size={46} /></div>
-      <h1>McCrack Station is resting</h1>
+      <h1>Obsidian Station is resting</h1>
       <p>{account ? `${account.displayName}, your console is still running in the background.` : "Your console is still running in the background."} Wake it up anytime to jump back in.</p>
       <button type="button" onClick={onWake}><Play size={20} fill="currentColor" /> Wake console</button>
       <p className="power-menu-note">Resting keeps your games paused where you left them. Sound and ambient music are suspended while you’re gone.</p>
@@ -1314,10 +1314,10 @@ function Ps5BootSurface({ account, onDone }: { account: Ps5Account | null; onDon
       <div className="ps5-boot-orbit ps5-boot-orbit-one" aria-hidden="true" />
       <div className="ps5-boot-orbit ps5-boot-orbit-two" aria-hidden="true" />
       <div className="ps5-boot-inner">
-        <div className="ps5-boot-logo" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}assets/favicon.png`} alt="McCrack" /></div>
+        <div className="ps5-boot-logo" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}assets/favicon.png`} alt="Obsidian" /></div>
         <div className="ps5-boot-returning">
-          <span>{account ? "Welcome back" : "Welcome to McCrack Station"}</span>
-          {account ? <strong>{account.displayName}</strong> : <strong>McCrack Player</strong>}
+          <span>{account ? "Welcome back" : "Welcome to Obsidian Station"}</span>
+          {account ? <strong>{account.displayName}</strong> : <strong>Obsidian Player</strong>}
           {account ? <div className="ps5-boot-avatar" style={avatarVisual(account)}>{account.displayName.slice(0, 1).toUpperCase()}</div> : null}
         </div>
         <div className="ps5-boot-loader" aria-hidden="true"><span /></div>
@@ -1379,7 +1379,7 @@ function Ps5AccountSurface({ onDone }: { onDone: (acc: Ps5Account) => void }) {
       <div className="ps5-account-card">
         <span className="ps5-account-badge">MCCRACK-COS PRESENTS :</span>
         <h1 className="ps5-account-title">Create a guest profile</h1>
-        <p className="ps5-account-sub">Create a local guest profile to use the console. To sync your name and picture across McCrack, sign in to your McCrack account in McCrackOS first.</p>
+        <p className="ps5-account-sub">Create a local guest profile to use the console. To sync your name and picture across Obsidian, sign in to your Obsidian account in Obsidian OS first.</p>
         {err && <div className="ps5-account-err">{err}</div>}
         <label className="ps5-account-field"><span>Username</span>
           <div className="ps5-account-prefix">
@@ -1399,7 +1399,7 @@ function Ps5AccountSurface({ onDone }: { onDone: (acc: Ps5Account) => void }) {
         <button type="button" className="ps5-account-btn" onClick={submit} disabled={checking}>
           {checking ? <><Loader2 size={15} className="ps5-spin" /> Checking availability…</> : status === "taken" ? <><UserPlus size={15} /> Try another username</> : <><Check size={15} /> Create account</>}
         </button>
-        <p className="ps5-account-note">Guest profiles stay on this device. A signed-in McCrack account automatically replaces this profile and syncs its name and picture.</p>
+        <p className="ps5-account-note">Guest profiles stay on this device. A signed-in Obsidian account automatically replaces this profile and syncs its name and picture.</p>
       </div>
     </div>
   );
@@ -1622,7 +1622,7 @@ function MediaAppStage({ app, surfaces, onExit }: { app: MediaApp; surfaces?: Ps
     );
   }
   if (app.id === "movies") {
-    return <div className="ps5-media-app"><iframe src={`${import.meta.env.BASE_URL}apps/movies/index.html`} title="McCrackFlix" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowFullScreen /></div>;
+    return <div className="ps5-media-app"><iframe src={`${import.meta.env.BASE_URL}apps/movies/index.html`} title="Obsidian Flix" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowFullScreen /></div>;
   }
   if (app.id === "gallery") {
     return <div className="ps5-media-app"><GallerySurface /></div>;
@@ -1776,7 +1776,7 @@ function Ps5SettingsPanel({
                 <div className="profile-summary-name">
                   <h3>{displayName || account?.displayName || "Player"}</h3>
                   <p>@{username || account?.username || "guest"}</p>
-                  {account?.cloudUserId ? <small className="ps5-cloud-account-label">McCrack account · {account.email || "Connected"}</small> : <small className="ps5-cloud-account-label">Guest profile · this device only</small>}
+                  {account?.cloudUserId ? <small className="ps5-cloud-account-label">Obsidian account · {account.email || "Connected"}</small> : <small className="ps5-cloud-account-label">Guest profile · this device only</small>}
                 </div>
               </div>
               <div className="profile-editor">
