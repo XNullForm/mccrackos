@@ -396,12 +396,11 @@ const wallEngineEntries: WallEngineEntry[] = [
   { id: "we-gojo-six-eyes", name: "Gojo Six Eyes", category: "Anime", resolution: "1920 x 1080", age: "T", ageLabel: "Teen", stars: 4.6, video: "https://motionbgs.com/media/1864/gojo-six-eyes-jujutsu-kaisen.1920x1080.mp4" },
   { id: "we-frieren-blue-horizon", name: "Frieren Blue Horizon", category: "Anime", resolution: "1920 x 1080", age: "G", ageLabel: "All ages", stars: 4.6, video: "https://motionbgs.com/media/9181/frieren-blue-horizon.1920x1080.mp4" },
   { id: "we-frieren-blooming-stream", name: "Frieren Blooming Stream", category: "Anime", resolution: "1920 x 1080", age: "G", ageLabel: "All ages", stars: 4.5, video: "https://motionbgs.com/media/9344/frieren-blooming-stream.1920x1080.mp4" },
-  { id: "we-nissan-skyline-r33-mc", name: "Nissan Skyline R33 X Minecraft", category: "Gaming", resolution: "3840 x 2160", age: "G", ageLabel: "All ages", stars: 4.8, video: asset("videos/nissan-skyline-r33-mc.mp4"), videoLow: asset("videos/low/nissan-skyline-r33-mc.mp4") },
   { id: "we-torii", name: "Torii", category: "Scenery", resolution: "1920 x 1080", age: "G", ageLabel: "All ages", stars: 4.5, video: "https://motionbgs.com/media/3764/torii.1920x1080.mp4" },
 ];
 
-const WE_RECENT: WallpaperId[] = ["we-torii", "we-nissan-skyline-r33-mc", "we-frieren-blooming-stream", "we-frieren-blue-horizon", "we-gojo-six-eyes", "we-gojo-cursed-world", "we-gojo-vs-sukuna-2", "we-yuta-okkotsu", "we-quintuplets-sister", "we-gojo-hollow", "we-itachi-crow", "we-vagabond-miyamoto", "we-girl-behind-curtains", "we-silver-surfer", "we-mc-raindrops", "we-mc-cherry-blossom", "we-mc-panels", "we-mc-fireplace", "we-mc-holiday-heart", "we-mc-aquarium", "we-mc-falling-snow", "we-mc-northern-light", "we-luo-tianyi-christmas", "we-astra-yao", "we-blue-dragon-logo", "we-black-silk-waves", "we-snow-fox", "we-rainy-city", "we-cine-55", "we-green-anime", "we-gojo", "we-45e33", "we-f1-formula", "we-hunt-shadow-2", "we-minecraft-01", "we-minecraft-02", "we-minecraft-03", "we-monkey", "we-supra-drift", "we-yuji-52", "we-cozy-fox", "we-yuta", "we-bmw-car-driving", "we-eyes-toward-heaven", "we-goku-ultra", "we-galaxy-eyes", "we-celestial-battle", "we-tess-kotkin", "we-yuta-rika", "we-satoru-gojo", "we-dark-angel", "we-makima-devilish", "we-makima-burning", "we-haimiya-mio", "we-toji", "we-mamonir", "we-lantern-festival", "we-miyabi", "we-qingxiao", "we-megumin", "we-odette", "we-blue-sky", "we-frutiger", "we-synthwave-dmc", "we-zankou", "we-ghost-rider", "we-molala", "we-dark-king", "we-celestial-veil", "we-miku-nakano", "we-gotoubun", "we-quintuplets"];
-const WE_POPULAR: WallpaperId[] = ["we-nissan-skyline-r33-mc", "we-black-hole", "we-gojo-sukuna", "we-sukuna-fire", "we-snake", "we-brother"];
+const WE_RECENT: WallpaperId[] = ["we-torii", "we-frieren-blooming-stream", "we-frieren-blue-horizon", "we-gojo-six-eyes", "we-gojo-cursed-world", "we-gojo-vs-sukuna-2", "we-yuta-okkotsu", "we-quintuplets-sister", "we-gojo-hollow", "we-itachi-crow", "we-vagabond-miyamoto", "we-girl-behind-curtains", "we-silver-surfer", "we-mc-raindrops", "we-mc-cherry-blossom", "we-mc-panels", "we-mc-fireplace", "we-mc-holiday-heart", "we-mc-aquarium", "we-mc-falling-snow", "we-mc-northern-light", "we-luo-tianyi-christmas", "we-astra-yao", "we-blue-dragon-logo", "we-black-silk-waves", "we-snow-fox", "we-rainy-city", "we-cine-55", "we-green-anime", "we-gojo", "we-45e33", "we-f1-formula", "we-hunt-shadow-2", "we-minecraft-01", "we-minecraft-02", "we-minecraft-03", "we-monkey", "we-supra-drift", "we-yuji-52", "we-cozy-fox", "we-yuta", "we-bmw-car-driving", "we-eyes-toward-heaven", "we-goku-ultra", "we-galaxy-eyes", "we-celestial-battle", "we-tess-kotkin", "we-yuta-rika", "we-satoru-gojo", "we-dark-angel", "we-makima-devilish", "we-makima-burning", "we-haimiya-mio", "we-toji", "we-mamonir", "we-lantern-festival", "we-miyabi", "we-qingxiao", "we-megumin", "we-odette", "we-blue-sky", "we-frutiger", "we-synthwave-dmc", "we-zankou", "we-ghost-rider", "we-molala", "we-dark-king", "we-celestial-veil", "we-miku-nakano", "we-gotoubun", "we-quintuplets"];
+const WE_POPULAR: WallpaperId[] = ["we-black-hole", "we-gojo-sukuna", "we-sukuna-fire", "we-snake", "we-brother"];
 
 // Wallpaper Engine catalog entries stay inside the separate Wallpaper Engine app.
 
@@ -419,7 +418,6 @@ const baseApps: AppDef[] = [
   { id: "browser", title: "Browser", subtitle: t("appSub.browser"), icon: Compass, iconImg: BROWSER_APP_ICON, pinned: true },
   { id: "messages", title: "McCrack Chat", subtitle: "Private messaging", icon: MessageCircle, iconImg: MESSAGES_APP_ICON, pinned: true },
   { id: "vertube", title: "McCrackTube", subtitle: "Video platform", icon: PlaySquare, iconImg: YOUTUBE_APP_ICON, pinned: true },
-  { id: "movies", title: "McCrackFlix", subtitle: "Movies & TV discovery", icon: Film, iconImg: NETFLIX_APP_ICON, pinned: true },
   { id: "settings", title: "Config", subtitle: t("appSub.settings"), icon: Settings2, iconImg: asset("images/config-icon.png"), pinned: true },
   { id: "wallpaper-engine", title: "Wallpaper Engine", subtitle: "Live wallpapers & workshop", icon: Image },
   { id: "appmaker", title: "McCrack", subtitle: "build & publish your own", icon: Code2, iconImg: asset("images/v-studios-logo.svg"), squircle: true },
@@ -441,7 +439,7 @@ type AppOverride = { name?: string; showName?: boolean; iconUrl?: string; pinned
 
 const APP_SECTIONS: { id: string; tone: string; all?: boolean; ids: AppId[] }[] = [
   { id: "all", tone: "tone-all", all: true, ids: [] },
-  { id: "watch", tone: "tone-watch", ids: ["vertube", "movies", "spicetify", "messages", "gallery"] },
+  { id: "watch", tone: "tone-watch", ids: ["vertube", "spicetify", "messages", "gallery"] },
   { id: "play", tone: "tone-play", ids: ["roblox", "minecraft", "games"] },
   { id: "create", tone: "tone-create", ids: ["camera", "browser", "calculator", "appmaker", "webapps", "settings", "links", "wallpaper-engine"] },
 ];;

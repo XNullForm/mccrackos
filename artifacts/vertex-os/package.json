@@ -8,7 +8,8 @@
     "build": "vite build --config vite.config.ts --configLoader runner",
     "build:single": "vite build --config vite.singlefile.config.ts --configLoader runner && node scripts/inline-offline-assets.mjs && node -e \"const f=require('node:fs');f.mkdirSync('public/single',{recursive:true});f.copyFileSync('dist/single/index.html','public/single/index.html')\"",
     "serve": "vite preview --config vite.config.ts --configLoader runner --host 0.0.0.0",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build:cloudflare": "node scripts/cloudflare-build.mjs"
   },
   "devDependencies": {
     "@hookform/resolvers": "^3.10.0",
