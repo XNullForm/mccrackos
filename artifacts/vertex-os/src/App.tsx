@@ -487,6 +487,17 @@ const storage = {
   },
 };
 
+// One-time reset so every existing visitor gets the new Obsidian font and wallpaper.
+const LOOK_RESET_FLAG = "obsidianLookReset";
+{
+  const saved = storage.read<Record<string, unknown>>("vertex-settings", {});
+  if (!saved[LOOK_RESET_FLAG]) {
+    storage.write("vertex-wallpaper-v2", SEASON_WALLPAPER);
+    storage.write("vertex-lock-wallpaper-v2", SEASON_WALLPAPER);
+    storage.write("vertex-settings", { ...saved, fontStyle: "vertex", [LOOK_RESET_FLAG]: 1 });
+  }
+}
+
 let clickSfxCtx: AudioContext | null = null;
 let msFeedBridge: ((line: string) => void) | null = null;
 let ghostWinCloser: (() => void) | null = null;
@@ -1775,9 +1786,11 @@ onSessionClose: (peerCode) => {
     if (!activeAccount?.authUserId) return () => { alive = false; };
     getMcCrackCloudPreferences().then((prefs) => {
       if (!alive) return;
-      if (prefs?.settings) setSettings((current) => ({ ...current, ...prefs.settings }) as SystemSettings);
-      if (prefs?.wallpaper) setWallpaper(prefs.wallpaper as WallpaperId);
-      if (prefs?.lockWallpaper) setLockWallpaper(prefs.lockWallpaper as WallpaperId);
+      // Cloud prefs saved before the Obsidian redesign keep everything except the old font and wallpaper.
+      const cloudReset = Boolean(prefs?.settings?.[LOOK_RESET_FLAG]);
+      if (prefs?.settings) setSettings((current) => ({ ...current, ...prefs.settings, ...(cloudReset ? {} : { fontStyle: "vertex", [LOOK_RESET_FLAG]: 1 }) }) as SystemSettings);
+      if (cloudReset && prefs?.wallpaper) setWallpaper(prefs.wallpaper as WallpaperId);
+      if (cloudReset && prefs?.lockWallpaper) setLockWallpaper(prefs.lockWallpaper as WallpaperId);
       if (Array.isArray(prefs?.dockOrder)) setDockOrder(prefs.dockOrder as AppId[]);
       if (prefs?.placedCells && typeof prefs.placedCells === "object") setPlacedCells(prefs.placedCells);
       cloudPrefsReady.current = true;
