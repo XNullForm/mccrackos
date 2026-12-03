@@ -1,119 +1,160 @@
-/* Obsidian OS theme: dark volcanic glass with violet edge light.
+/* Obsidian OS theme: dark volcanic glass, flat frosted panels, one violet accent.
    Loaded after index.css; only the dark theme is restyled, light mode keeps its own rules. */
 
 :root {
-  --ob-ink: #f3f0fa;
-  --ob-glass: rgba(14, 12, 20, .62);
-  --ob-glass-strong: rgba(12, 10, 17, .82);
-  --ob-edge: rgba(196, 167, 255, .22);
-  --ob-edge-hi: rgba(214, 192, 255, .5);
-  --ob-violet: #a77bff;
-  --ob-violet-deep: #6d3fe0;
-  --ob-shine: inset 0 1px 0 rgba(255, 255, 255, .08), inset 0 0 0 1px rgba(255, 255, 255, .02);
-  --ob-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(0, 0, 0, .4);
+  --ob-ink: #eeebf5;
+  --ob-muted: #a49db5;
+  --ob-glass: rgba(24, 20, 33, .62);
+  --ob-glass-strong: rgba(22, 18, 30, .78);
+  --ob-line: rgba(255, 255, 255, .08);
+  --ob-tile: rgba(255, 255, 255, .05);
+  --ob-tile-hover: rgba(255, 255, 255, .09);
+  --ob-violet: #8b6cff;
+  --ob-violet-soft: #b9a6ff;
+  --ob-violet-deep: #6d4aff;
+  --ob-shine: inset 0 1px 0 rgba(255, 255, 255, .07);
+  --ob-shadow: 0 40px 90px rgba(0, 0, 0, .6);
   --ob-blur: blur(28px) saturate(1.5);
   --font-ui: "Inter", "Segoe UI", system-ui, sans-serif;
   --font-display: "Space Grotesk", "Inter", sans-serif;
   --cyan: var(--ob-violet);
   --cyan-strong: var(--ob-violet-deep);
-  --violet: #c9adff;
+  --violet: var(--ob-violet-soft);
 }
 
-::selection { background: rgba(167, 123, 255, .4); color: #fff; }
+::selection { background: rgba(139, 108, 255, .4); color: #fff; }
 
 html:not([data-theme="light"]) {
-  /* Panels: frosted obsidian with a faint violet rim lit from the top. */
+  & body { color: var(--ob-ink); }
+
+  /* Windows: frosted obsidian, hairline rim, no colour washes. */
   & .app-window {
     background: var(--ob-glass-strong);
-    border: 1px solid var(--ob-edge);
-    border-radius: 14px;
+    border: 1px solid var(--ob-line);
+    border-radius: 18px;
     backdrop-filter: var(--ob-blur);
     -webkit-backdrop-filter: var(--ob-blur);
     box-shadow: var(--ob-shadow), var(--ob-shine);
-  }
-  & .app-window::before {
-    content: ""; position: absolute; inset: 0 0 auto; height: 1px; z-index: 50; pointer-events: none;
-    background: linear-gradient(90deg, transparent, var(--ob-edge-hi), transparent);
   }
   & .window-bar {
-    background: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, 0));
-    border-bottom: 1px solid rgba(196, 167, 255, .12);
+    background: transparent;
+    border-bottom: 1px solid var(--ob-line);
   }
   & .window-surface,
-  & .win-settings { background: radial-gradient(120% 80% at 100% 0%, rgba(167, 123, 255, .07), transparent 55%), transparent; }
+  & .win-settings { background: transparent; }
   & .win-settings-top,
-  & .win-settings-nav { background: rgba(255, 255, 255, .02); }
+  & .win-settings-nav { background: transparent; border-color: var(--ob-line); }
   & .win-settings-card {
-    background: rgba(255, 255, 255, .035);
-    border-color: rgba(196, 167, 255, .12);
-    box-shadow: var(--ob-shine);
+    background: rgba(255, 255, 255, .03);
+    border-color: var(--ob-line);
+    border-radius: 18px;
+    box-shadow: none;
   }
+  & .win-settings-nav button { border-radius: 12px; }
   & .win-settings-nav button.active {
-    background: linear-gradient(90deg, rgba(167, 123, 255, .22), rgba(167, 123, 255, .06));
-    box-shadow: inset 2px 0 0 var(--ob-violet);
+    background: rgba(255, 255, 255, .07);
+    box-shadow: inset 3px 0 0 var(--ob-violet);
+    color: var(--ob-ink);
   }
 
+  /* Dock and tray: floating glass pills. */
   & .dock,
   & .system-tray {
-    background: rgba(16, 13, 24, .55);
-    border: 1px solid var(--ob-edge);
+    background: var(--ob-glass);
+    border: 1px solid var(--ob-line);
+    border-radius: 22px;
     backdrop-filter: var(--ob-blur);
     -webkit-backdrop-filter: var(--ob-blur);
-    box-shadow: 0 18px 50px rgba(0, 0, 0, .45), var(--ob-shine);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .5), var(--ob-shine);
   }
-  & .dock { border-radius: 20px; }
+  & .dock-button { border-radius: 15px; color: var(--ob-ink); }
+  & .dock-button:hover { background: var(--ob-tile-hover); }
+  & .dock-button.open::after,
+  & .dock-button.active::after { background: var(--ob-violet); }
+  & .dock-separator { background: rgba(255, 255, 255, .1); }
 
+  /* Start menu and flyouts: one flat glass sheet. */
   & .start-panel,
   & .tray-flyout {
-    background:
-      radial-gradient(120% 90% at 0% 0%, rgba(167, 123, 255, .14), transparent 50%),
-      radial-gradient(90% 80% at 100% 100%, rgba(109, 63, 224, .12), transparent 55%),
-      rgba(13, 11, 19, .78);
-    border: 1px solid var(--ob-edge);
-    backdrop-filter: var(--ob-blur);
-    -webkit-backdrop-filter: var(--ob-blur);
+    background: var(--ob-glass-strong);
+    border: 1px solid var(--ob-line);
+    border-radius: 26px;
+    backdrop-filter: blur(32px) saturate(1.5);
+    -webkit-backdrop-filter: blur(32px) saturate(1.5);
     box-shadow: var(--ob-shadow), var(--ob-shine);
   }
-  & .start-panel .pinned-item:hover,
-  & .pinned-item:hover {
-    background: rgba(167, 123, 255, .1);
-    border-color: rgba(196, 167, 255, .22);
+  & .start-search,
+  & .drawer-search {
+    min-height: 48px;
+    border-radius: 14px;
+    background: var(--ob-tile);
+    border: 1px solid var(--ob-line);
   }
+  & .panel-heading h3 {
+    font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ob-muted);
+  }
+  & .pinned-item {
+    border-radius: 14px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #d6d1e2;
+  }
+  /* Icons sit on a glass tile, like the dock. */
+  & .pinned-item > svg,
+  & .pinned-item > .app-icon-img {
+    box-sizing: content-box;
+    padding: 14px;
+    border-radius: 15px;
+    background: var(--ob-tile);
+    border: 1px solid var(--ob-line);
+  }
+  & .start-panel .pinned-item:hover,
+  & .pinned-item:hover { background: var(--ob-tile-hover); border-color: transparent; }
+  & .start-all-btn { border-radius: 12px; color: var(--ob-violet-soft); }
+  & .start-avatar,
+  & .user-chip .avatar { background: var(--ob-violet); color: #0b0a0f; }
+  & .panel-footer { border-top: 1px solid var(--ob-line); }
 
-  /* Desktop icons: dark glass tiles that catch violet light on hover. */
+  /* Desktop icons: glass tiles, no glow. */
   & .desktop-icon { border-radius: 14px; }
   & .desktop-icon:hover,
   & .desktop-icon.selected {
-    background: rgba(167, 123, 255, .1);
-    box-shadow: inset 0 0 0 1px rgba(196, 167, 255, .25);
+    background: var(--ob-tile-hover);
+    box-shadow: none;
   }
 
-  /* Welcome, lock and boot screens. */
+  /* Welcome, lock and boot screens sit on the shard wallpaper. */
   & .boot-screen,
-  & .start-screen { background: radial-gradient(70% 60% at 50% 30%, #1c1430 0%, #0b0911 55%, #050408 100%); }
+  & .start-screen { background: #0b0a0f url("/images/obsidian-shards.svg") center / cover no-repeat; }
+  & .start-screen-glow { display: none; }
   & .start-screen-card {
-    background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015));
-    border: 1px solid var(--ob-edge);
-    backdrop-filter: var(--ob-blur);
-    -webkit-backdrop-filter: var(--ob-blur);
+    background: var(--ob-glass-strong);
+    border: 1px solid var(--ob-line);
+    border-radius: 26px;
+    backdrop-filter: blur(32px) saturate(1.5);
+    -webkit-backdrop-filter: blur(32px) saturate(1.5);
     box-shadow: var(--ob-shadow), var(--ob-shine);
   }
-  & .start-screen-card h1 { font-family: var(--font-display); }
-  & .start-screen-card h1 span {
-    background: linear-gradient(120deg, #e3d4ff 0%, #a77bff 45%, #6d3fe0 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
+  & .start-screen-card h1 { font-family: var(--font-display); letter-spacing: -.02em; }
+  & .start-screen-card h1 span { color: var(--ob-violet-soft); background: none; }
+  & .start-screen-kicker { color: var(--ob-muted); }
+  /* Primary buttons: violet with dark text (white on this violet fails contrast). */
   & .start-screen-enter {
-    background: linear-gradient(180deg, #8b5cf6, #6d3fe0);
-    color: #fff;
-    border: 1px solid rgba(214, 192, 255, .45);
-    box-shadow: 0 12px 30px rgba(109, 63, 224, .35), inset 0 1px 0 rgba(255, 255, 255, .25);
+    background: var(--ob-violet);
+    color: #0b0a0f;
+    border: 0;
+    border-radius: 14px;
+    font-weight: 600;
+    box-shadow: none;
   }
-  & .start-screen-enter:hover { filter: brightness(1.1); }
+  & .start-screen-enter:hover { background: var(--ob-violet-soft); filter: none; }
 
-  & .brand-mark { color: #d9c7ff; }
-  & .brand-mark-logo { border-radius: 0; filter: drop-shadow(0 0 14px rgba(167, 123, 255, .45)); }
+  & .brand-mark { color: var(--ob-violet-soft); }
+  & .brand-mark-logo { border-radius: 0; filter: none; }
 
+  & button:focus-visible,
+  & input:focus-visible,
+  & select:focus-visible { outline: 2px solid var(--ob-violet-soft); outline-offset: 2px; }
   & input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
   & textarea,
   & select { caret-color: var(--ob-violet); }
@@ -125,5 +166,6 @@ html:not([data-theme="light"]) {
 @media (prefers-reduced-transparency: reduce) {
   html:not([data-theme="light"]) .app-window,
   html:not([data-theme="light"]) .start-panel,
-  html:not([data-theme="light"]) .dock { background: #0e0c13; backdrop-filter: none; }
+  html:not([data-theme="light"]) .dock,
+  html:not([data-theme="light"]) .system-tray { background: #15121c; backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
