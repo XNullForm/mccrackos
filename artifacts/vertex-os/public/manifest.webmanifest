@@ -1,0 +1,30 @@
+{
+  "name": "McCrackOS — Browser Desktop OS",
+  "short_name": "McCrackOS",
+  "description": "A free desktop operating system in your browser: unblocked games, web apps, AI assistant, cloud storage, music and movies.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0b12",
+  "theme_color": "#0b0b12",
+  "categories": [
+    "games",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./images/config-icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./images/config-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

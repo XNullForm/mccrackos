@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Safari">
+<defs>
+<linearGradient id="outer" x1="28" y1="20" x2="226" y2="238" gradientUnits="userSpaceOnUse"><stop stop-color="#75e7ff"/><stop offset=".48" stop-color="#1689f5"/><stop offset="1" stop-color="#1746b8"/></linearGradient>
+<linearGradient id="face" x1="65" y1="45" x2="190" y2="211" gradientUnits="userSpaceOnUse"><stop stop-color="#eafaff"/><stop offset=".35" stop-color="#9edfff"/><stop offset="1" stop-color="#2585df"/></linearGradient>
+<linearGradient id="needle" x1="92" y1="55" x2="169" y2="197" gradientUnits="userSpaceOnUse"><stop stop-color="#ff5c5c"/><stop offset=".5" stop-color="#ef263c"/><stop offset=".51" stop-color="#fff"/><stop offset="1" stop-color="#dceeff"/></linearGradient>
+</defs>
+<circle cx="128" cy="128" r="119" fill="#0c1a31" opacity=".18"/><circle cx="128" cy="128" r="112" fill="url(#outer)" stroke="#d9f5ff" stroke-width="5"/><circle cx="128" cy="128" r="94" fill="url(#face)" stroke="#eafaff" stroke-width="3"/>
+<g fill="#fff" opacity=".9"><path d="M128 42l5 16-5-3-5 3z"/><path d="M128 214l-5-16 5 3 5-3z"/><path d="M42 128l16-5-3 5 3 5z"/><path d="M214 128l-16 5 3-5-3-5z"/></g>
+<path d="M151 67L91 143l-15 46 46-15 76-60z" fill="#0b397b" opacity=".24"/><path d="M151 67L122 137l-46 52 15-46z" fill="#dceeff"/><path d="M151 67l-29 70 69-45z" fill="#f04450"/><path d="M122 137l-46 52 70-29 45-68z" fill="url(#needle)"/><circle cx="128" cy="128" r="5.5" fill="#f8fcff" stroke="#1656a8" stroke-width="2"/>
+</svg>
