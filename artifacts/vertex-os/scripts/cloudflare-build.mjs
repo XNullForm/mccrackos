@@ -4,6 +4,10 @@ import { cpSync, rmSync, readdirSync, statSync } from "node:fs";
 import { execSync } from "node:child_process";
 import path from "node:path";
 
+// vite.config.ts requires PORT; BASE_PATH is the site root on Cloudflare.
+process.env.PORT ??= "5000";
+process.env.BASE_PATH ??= "/";
+
 cpSync("../../apps", "public/apps", { recursive: true });
 rmSync("public/apps/movies", { recursive: true, force: true });
 execSync("npx vite build --config vite.config.ts --configLoader runner", { stdio: "inherit" });
