@@ -1,0 +1,12 @@
+{
+  "name": "mccrackos",
+  "compatibility_date": "2026-12-01",
+  // Static site built by `npm run build:cloudflare`.
+  "assets": {
+    "directory": "./dist/public",
+    "not_found_handling": "single-page-application"
+  },
+  "vars": {
+    "BASE_PATH": "/"
+  }
+}
